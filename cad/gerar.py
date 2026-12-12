@@ -134,13 +134,85 @@ hatch = finish(hatch, "0.37,0.47,0.53")
 write("base", base)
 write("tampa", cover.rstrip() + " | align(z,min,0)\n")
 write("portinhola", hatch.rstrip() + " | align(z,min,0)\n")
-write("montada", base, *panels, cover.rstrip() + f" | move(0,0,{extra})\n",
-      hatch.rstrip() + f" | move(0,0,{extra})\n")
-write("manutencao", base,
-      panels[0].rstrip() + " | move(-15,0,8)\n",
-      panels[1].rstrip() + " | move(15,0,8)\n",
-      cover.rstrip() + f" | move(0,0,{35 + extra})\n",
-      hatch.rstrip() + f" | move(0,0,{62 + extra})\n", "bateria = " + reference_parts)
+# As cinco chapas por superfície atravessam as juntas. O centro liga as quatro seções.
+division = CONFIG["divisao"]
+bolt_offsets = [(x, y) for x in (-8, 8) for y in (-8, 8)]
+pin_offsets = [(-4, -4), (4, 4)]
+bridge = f"uniao = {box(0, 0, -1.75, 28, 28, 3.5)}"
+for x, y in bolt_offsets:
+    bridge = cut(bridge, cylinder(x, y, -1.75, 3.4, 6))
+    bridge = cut(bridge, f"cyl(3.35,3.15,segs=6,rot=(0,0,30)) | move({x},{y},-1.075)")
+for x, y in pin_offsets:
+    bridge = add(bridge, cylinder(x, y, 0.4, 2.5, 1.4))
+bridge = finish(bridge, "0.22,0.55,0.60")
+write("chapa-uniao", bridge.rstrip() + " | align(z,min,0)\n")
+
+
+def add_joinery(part, centers, lower, upper):
+    for cx, cy in centers:
+        for dx, dy in bolt_offsets:
+            x, y = cx + dx, cy + dy
+            part = cut(part, cylinder(x, y, upper - 1.5, 3.4, 6))
+            part = cut(part, f"cone(1.48,3.45,1.97) | move({x},{y},{upper - .735})")
+        for dx, dy in pin_offsets:
+            part = cut(part, cylinder(cx + dx, cy + dy, lower + .22, 3, 2.1))
+    return part
+
+
+def quadrants(surface, source, lower, upper):
+    settings = division[surface]
+    cx, cy = settings["corte"]
+    gap = division["folga_junta"] / 2
+    solid = f"_{surface}_furada"
+    raw = source.replace(f"{surface} =", f"{solid} =", 1).rstrip()
+    raw = add_joinery(raw, settings["centros"], lower, upper) + "\n"
+    output = []
+    for ix, (x0, x1) in enumerate(((-190, cx - gap), (cx + gap, 190))):
+        for iy, (y0, y1) in enumerate(((-125, cy - gap), (cy + gap, 125))):
+            side = ("esquerda", "direita")[ix]
+            end = ("frente", "tras")[iy]
+            name = f"{surface}_{side}_{end}"
+            clip = box((x0 + x1) / 2, (y0 + y1) / 2, 15, x1 - x0, y1 - y0, 40)
+            quadrant = f"{name} = {solid} | intersect({clip})\n"
+            write(name.replace("_", "-"), raw, quadrant.rstrip() + " | align(z,min,0)\n")
+            output.append((quadrant, -1 if ix == 0 else 1, -1 if iy == 0 else 1))
+    return raw, output
+
+
+base_source, base_quads = quadrants("base", base, 0, 2.5)
+lid_source, lid_quads = quadrants("tampa", cover, 22, 25)
+
+
+def bridge_instances(surface, height, spread=0):
+    return [
+        f"uniao_{surface}_{index} = _chapa | move({x},{y},{height + spread})\n"
+        for index, (x, y) in enumerate(division[surface]["centros"], 1)
+    ]
+
+
+def placed(quads, height=0, spread=0):
+    return [part.rstrip() + f" | move({sx * spread},{sy * spread},{height})\n"
+            for part, sx, sy in quads]
+
+
+bridge_source = bridge.replace("uniao =", "_chapa =", 1)
+write("montada", base_source, lid_source, bridge_source, *placed(base_quads),
+      *panels, *placed(lid_quads, extra), hatch.rstrip() + f" | move(0,0,{extra})\n",
+      *bridge_instances("base", 0), *bridge_instances("tampa", 22 + extra))
+write("manutencao", base_source, lid_source, bridge_source, *placed(base_quads, spread=6),
+      panels[0].rstrip() + " | move(-20,0,8)\n",
+      panels[1].rstrip() + " | move(20,0,8)\n",
+      *placed(lid_quads, 35 + extra, 10),
+      hatch.rstrip() + f" | move(0,0,{62 + extra})\n",
+      *bridge_instances("base", 0, -12), *bridge_instances("tampa", 22, 25 + extra),
+      "bateria = " + reference_parts)
+
+# Dois cupões reproduzem o piso e a emenda fora da case.
+coupon = f"_cupom = {box(0, 0, 1.25, 32, 32, 2.5)}"
+coupon = add_joinery(coupon, [(0, 0)], 0, 2.5) + "\n"
+for side, sign in (("esquerda", -1), ("direita", 1)):
+    clip = box(sign * 10.0625, 0, 1.25, 19.875, 40, 6)
+    write(f"amostra-junta-{side}", coupon, f"cupom = _cupom | intersect({clip})\n")
 write("amostra-inserto", finish(cut(f"amostra = {box(0, 0, 3, 20, 20, 6)}",
                                    cylinder(0, 0, 5.2, insert["furo"], 6)), "0.46,0.56,0.61"))
 

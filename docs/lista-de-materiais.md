@@ -1,6 +1,10 @@
 # Lista de materiais da case Vision R15 v4
 
+A v5 tem uma [lista de ferragens adicional para as emendas](impressao-220.md). As medidas abaixo também se aplicam à v5, com pés de pelo menos 5 mm de espessura para livrar as chapas inferiores.
+
 A montagem mede aproximadamente **358,5 × 228 × 31 mm**, sem pés nem botão. Use os [STLs da v4](../modelos/) e uma área útil de pelo menos **370 × 250 mm**. A espessura e o diâmetro medidos no protótipo devem prevalecer na compra de ferragens.
+
+[Anúncios selecionados e referências de preço no Mercado Livre](compras-mercado-livre.md).
 
 ## Peças e consumíveis
 
@@ -31,7 +35,7 @@ Para cada grupo M3, meça da face de apoio da cabeça ao primeiro filete e o qua
 | Antenas, alto-falantes, botão e LEDs | Módulos, cabos, fixações e isolantes originais | P/N, diâmetro e curso do botão, posição dos LEDs, dimensões e espessuras dos alto-falantes e antenas, alcance dos cabos. |
 | Carregador e jack DC | Fonte de reposição compatível com o jack original | P/N, símbolo de polaridade, diâmetros externo e interno, comprimento de inserção, pino central ou identificação, tamanho do corpo do plugue e folga da régua. |
 
-O diâmetro de **9,4 mm** no CAD é a abertura da parede para o conjunto do plugue DC. O barril do carregador precisa ser medido independentemente. O [gabarito 1:1](gabarito-apoios-1-1.svg) contém coordenadas provisórias. Os apoios da bateria e a portinhola do SSD têm divergências identificadas no [relatório dimensional](../reports/Medidas%20do%20Vision%20R15.md). [Ficha técnica do R716512AI-15](https://www.ourilandiadonorte.pa.leg.br/transparencia-legislativo/receitas-despesas/licitacoes/lic_2025/proc_005_ti/prostas_readequadas/douglas-roberto/ft-3002885-ntb-positivo-vision-r15-r716512ai-15-v2-5.pdf/%40%40download/file/FT%203002885%20-%20NTB%20POSITIVO%20VISION%20R15%20R716512AI-15%20v2%205.pdf#page=2) · [Ficha mecânica do SSD](https://www.positivoempresas.com.br/wp-content/uploads/2025/10/FSB0C256G-512G.pdf#page=10)
+O diâmetro de **9,4 mm** no CAD é a abertura da parede para o conjunto do plugue DC. O jack DC redondo já foi identificado no item 1 do manual e nas fotos laterais, junto à saída de ar. As dimensões do barril e a polaridade precisam ser confirmadas à parte, pela fonte original ou pela ficha do P/N. O [gabarito 1:1](gabarito-apoios-1-1.svg) contém coordenadas provisórias. Os apoios da bateria e a portinhola do SSD têm divergências identificadas no [relatório dimensional](../reports/Medidas%20do%20Vision%20R15.md). [Ficha técnica do R716512AI-15](https://www.ourilandiadonorte.pa.leg.br/transparencia-legislativo/receitas-despesas/licitacoes/lic_2025/proc_005_ti/prostas_readequadas/douglas-roberto/ft-3002885-ntb-positivo-vision-r15-r716512ai-15-v2-5.pdf/%40%40download/file/FT%203002885%20-%20NTB%20POSITIVO%20VISION%20R15%20R716512AI-15%20v2%205.pdf#page=2) · [Ficha mecânica do SSD](https://www.positivoempresas.com.br/wp-content/uploads/2025/10/FSB0C256G-512G.pdf#page=10)
 
 ## Ferramentas de montagem
 

@@ -2,7 +2,11 @@
 
 ## Identificar a variante e o carregador
 
+A unidade do projeto foi confirmada pelo proprietário como o **Positivo Vision R15 AMD N15EPE** do manual. A etiqueta inclui `SC: 7.20.N15EPE.D0001`. O manual especifica **19 V CC, 3,42 A e 65 W** para a fonte. O código comercial da configuração e o P/N do carregador original são identificadores distintos. [Manual Positivo N15EPE, especificações](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v3.pdf#page=5)
+
 A ficha Positivo do **Vision R15 R716512AI-15** documenta **Ryzen 7 5700U**, fonte **100–240 V CA / 19 V CC / 3,42 A / 65 W** e bateria de **55 Wh**. O nome Ryzen 7 série 5000 sozinho não identifica a unidade. Confira a etiqueta de SKU e, no Linux, o campo do modelo em `lscpu`. O limite de junção de **105 °C** da AMD é para o **5700U**. Use a ficha da CPU efetivamente instalada. Esse limite do silício não é um alvo para a temperatura da CPU em serviço contínuo, da bateria ou do plástico. [Ficha Positivo R716512AI-15](https://www.ourilandiadonorte.pa.leg.br/transparencia-legislativo/receitas-despesas/licitacoes/lic_2025/proc_005_ti/prostas_readequadas/douglas-roberto/ft-3002885-ntb-positivo-vision-r15-r716512ai-15-v2-5.pdf/%40%40download/file/FT%203002885%20-%20NTB%20POSITIVO%20VISION%20R15%20R716512AI-15%20v2%205.pdf#page=2) · [Especificações AMD do Ryzen 7 5700U](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700u.html)
+
+A vista lateral esquerda do manual, item 1, e as fotos `oxidezap-F4521EFB.jpg` e `oxidezap-8AE0B43F.jpg` identificam o **jack DC redondo de alimentação**, perto da dobradiça e ao lado da saída de ar. A referência de **3,5 mm** do manual é do item 4, a porta de áudio. A ilustração e as fotos mostram a entrada no notebook. O diâmetro externo e interno do plugue, o comprimento de inserção e a polaridade não estão cotados nessas referências. Para comprar, confira o P/N na etiqueta da fonte original ou peça a reposição pelo SKU do notebook. [Manual Positivo N15EPE, vista lateral esquerda](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v4.pdf#page=4)
 
 ## O que comprar
 

@@ -1,4 +1,9 @@
 {
+  "divisao": {
+    "folga_junta": 0.25,
+    "base": {"corte": [18, -17], "centros": [[18, -82], [18, 85], [-120, -17], [122, -17], [18, -17]]},
+    "tampa": {"corte": [27, -24], "centros": [[27, -83], [27, 85], [-132, -24], [94, -24], [27, -24]]}
+  },
   "altura_extra": 6,
   "pes": {"diametro_rebaixo": 16, "profundidade": 0.8, "x": 149, "y": 92},
   "inserto_m3": {"furo": 4.0},

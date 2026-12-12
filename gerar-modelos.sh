@@ -4,7 +4,9 @@ cd "$(dirname "$0")"
 forma="${FORMA:-"$HOME/Downloads/sculta-v0.4.6/forma"}"
 
 python3 cad/gerar.py
-for part in base tampa portinhola lateral-hdmi lateral-energia amostra-inserto; do
+for part in base tampa portinhola lateral-hdmi lateral-energia amostra-inserto \
+    base-{esquerda,direita}-{frente,tras} tampa-{esquerda,direita}-{frente,tras} \
+    chapa-uniao amostra-junta-{esquerda,direita}; do
     "$forma" eval --out "modelos/$part.stl" "cad/$part.forma"
     "$forma" inspect --unit mm "modelos/$part.stl"
 done

@@ -1,20 +1,22 @@
 # Case para servidor Positivo Vision R15
 
-Protótipo v4 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
+Protótipo v5 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
 
 ![Vista explodida](previas/manutencao.png)
 
 - [Modelo montado](modelos/montada.glb) e [vista explodida](modelos/manutencao.glb) para abrir no F3D.
-- [STLs](modelos/) das cinco peças e da amostra de inserto.
+- [STLs](modelos/) da v5 e [guia de impressão em mesa de 220 mm](docs/impressao-220.md).
 - [Montagem, ferragens e sequência de testes](docs/montagem.md).
 - [Lista de materiais, quantidades e medidas](docs/lista-de-materiais.md).
 - [Fonte, diagnóstico de desligamento e teste térmico](docs/energia-e-termica.md).
 - [Cotas ajustáveis](cad/cotas.json) e [gabarito de apoios em escala 1:1](docs/gabarito-apoios-1-1.svg).
 - [Referência da v2](referencia-v2/r15-v2.md) com a origem das dimensões.
 
-A base mede 352 × 228 × 28 mm. A montagem com as duas laterais mede aproximadamente 358,5 × 228 × 31 mm, sem pés nem botão saliente. A v4 acrescenta 6 mm de folga acima dos componentes e quatro rebaixos de Ø16 mm para pés adesivos. As peças encaixam individualmente numa mesa com 370 × 250 mm úteis, sujeito às margens do fatiador.
+A base mede 352 × 228 × 28 mm. A montagem com as duas laterais mede aproximadamente 358,5 × 228 × 31 mm, sem pés nem botão saliente. A base e a tampa da v5 são divididas em quatro seções cada para caber numa mesa de 220 × 220 mm. Ambas se encaixam com chapas aparafusadas. A lateral de 209 mm é a peça mais longa. Os STLs de base e tampa inteiras da v4 ficaram disponíveis para mesas maiores.
 
 ## Prévia da versão atual
+
+Para selecionar e mover as peças no navegador, instale as dependências uma vez com `npm ci --prefix visualizador`, rode `node visualizador/servidor.mjs` e abra <http://127.0.0.1:38767/>. O visor atualiza os GLBs no mesmo endereço quando o CAD é regenerado.
 
 Abra `./abrir-previa.sh` para acompanhar `modelos/montada.glb` no F3D. Sempre que concluir uma revisão do CAD, regenere os modelos no mesmo caminho com `./gerar-modelos.sh` e deixe a versão atual aberta no F3D. O modo `--watch` recarrega o arquivo após uma alteração.
 

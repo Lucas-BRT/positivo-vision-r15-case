@@ -1,0 +1,6 @@
+{
+  "name": "vision-r15-visualizador",
+  "private": true,
+  "type": "module",
+  "dependencies": {"three": "0.187.0"}
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision R15 · Prévia da case</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="importmap">
+    {"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}
+  </script>
+  <script type="module" src="/visualizador.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Vision R15</h1>
+    <label>Vista
+      <select id="modelo">
+        <option value="montada">Montada</option>
+        <option value="manutencao">Explodida</option>
+      </select>
+    </label>
+    <label>Peça <select id="peca" disabled><option value="">Selecione</option></select></label>
+    <button id="mover" aria-pressed="true">Mover</button>
+    <button id="girar" aria-pressed="false">Girar</button>
+    <button id="repor-pecas">Repor peças</button>
+    <button id="enquadrar">Enquadrar</button>
+  </header>
+  <main id="visor" aria-label="Prévia interativa da case"></main>
+  <footer>
+    <p>Clique numa peça e arraste um eixo. Arraste no vazio para orbitar e role para aproximar.</p>
+    <p id="status" role="status">Carregando modelo…</p>
+  </footer>
+</body>
+</html>
