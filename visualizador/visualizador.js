@@ -6,12 +6,20 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const visor = document.querySelector('#visor');
 const status = document.querySelector('#status');
 const modelo = document.querySelector('#modelo');
+const projeto = document.querySelector('#projeto');
 const lista = document.querySelector('#peca');
 const mover = document.querySelector('#mover');
 const girar = document.querySelector('#girar');
-if (new URLSearchParams(location.search).get('vista') === 'explodida') {
+const params = new URLSearchParams(location.search);
+if (params.get('vista') === 'explodida') {
   modelo.value = 'manutencao';
 }
+const inicial = params.get('projeto') ?? 'r15-case';
+if ([...projeto.options].some(option => option.value === inicial)) projeto.value = inicial;
+const url = name => `/modelos/${projeto.value}/${name}.glb`;
+// A placa tem um único modelo, sem vista explodida.
+const ajustarVista = () => { modelo.disabled = projeto.value === 'placa'; };
+ajustarVista();
 
 function iniciar() {
   const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
@@ -87,7 +95,7 @@ function iniciar() {
 
   async function load(name, reframe = true) {
     const ticket = ++sequence;
-    const response = await fetch(`/modelos/${name}.glb`, {cache: 'no-store'});
+    const response = await fetch(url(name), {cache: 'no-store'});
     if (!response.ok) throw new Error('Arquivo GLB indisponível.');
     const incoming = (await loader.parseAsync(await response.arrayBuffer(), '')).scene;
     if (ticket !== sequence) {
@@ -123,6 +131,13 @@ function iniciar() {
 
   const showError = error => { status.textContent = error.message; };
   modelo.addEventListener('change', () => load(modelo.value).catch(showError));
+  projeto.addEventListener('change', () => {
+    ajustarVista();
+    const endereco = new URL(location);
+    endereco.searchParams.set('projeto', projeto.value);
+    history.replaceState(null, '', endereco);
+    load(modelo.value).catch(showError);
+  });
   lista.addEventListener('change', () => select(root?.getObjectByProperty('uuid', lista.value)));
   mover.addEventListener('click', () => setMode('translate'));
   girar.addEventListener('click', () => setMode('rotate'));
@@ -174,7 +189,7 @@ function iniciar() {
     const name = modelo.value;
     const ticket = sequence;
     try {
-      const response = await fetch(`/modelos/${name}.glb`, {method: 'HEAD', cache: 'no-store'});
+      const response = await fetch(url(name), {method: 'HEAD', cache: 'no-store'});
       if (response.ok && ticket === sequence && response.headers.get('ETag') !== version) {
         await load(name, false);
       }
