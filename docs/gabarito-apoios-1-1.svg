@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380mm" height="260mm" viewBox="0 0 380 260">
+<rect width="380" height="260" fill="white"/>
+<rect x="14" y="16" width="352" height="228" rx="9" fill="none" stroke="#333" stroke-width=".35"/>
+<text x="190" y="11" text-anchor="middle" font-size="5" font-family="sans-serif">Positivo Vision R15 • gabarito provisório dos apoios • lado das dobradiças</text>
+<path d="M14 251 h100 M14 249 v4 M114 249 v4" stroke="#333" stroke-width=".35"/>
+<text x="52" y="257" font-size="3.5" font-family="sans-serif">100 mm</text>
+<text x="130" y="253" font-size="4" fill="#244b7a" font-family="sans-serif">placa mae</text>
+<circle cx="28" cy="116" r="3.5" fill="none" stroke="#244b7a" stroke-width=".4"/>
+<path d="M26.5 116 h3 M28 114.5 v3" stroke="#244b7a" stroke-width=".35"/>
+<text x="32" y="114" font-size="3" fill="#244b7a" font-family="sans-serif">-162, 14</text>
+<circle cx="88" cy="46" r="3.5" fill="none" stroke="#244b7a" stroke-width=".4"/>
+<path d="M86.5 46 h3 M88 44.5 v3" stroke="#244b7a" stroke-width=".35"/>
+<text x="92" y="44" font-size="3" fill="#244b7a" font-family="sans-serif">-102, 84</text>
+<circle cx="220" cy="127" r="3.5" fill="none" stroke="#244b7a" stroke-width=".4"/>
+<path d="M218.5 127 h3 M220 125.5 v3" stroke="#244b7a" stroke-width=".35"/>
+<text x="224" y="125" font-size="3" fill="#244b7a" font-family="sans-serif">30, 3</text>
+<circle cx="259" cy="56" r="3.5" fill="none" stroke="#244b7a" stroke-width=".4"/>
+<path d="M257.5 56 h3 M259 54.5 v3" stroke="#244b7a" stroke-width=".35"/>
+<text x="263" y="54" font-size="3" fill="#244b7a" font-family="sans-serif">69, 74</text>
+<text x="187" y="253" font-size="4" fill="#006d69" font-family="sans-serif">placa auxiliar</text>
+<circle cx="340" cy="209" r="3.0" fill="none" stroke="#006d69" stroke-width=".4"/>
+<path d="M338.5 209 h3 M340 207.5 v3" stroke="#006d69" stroke-width=".35"/>
+<text x="344" y="207" font-size="3" fill="#006d69" font-family="sans-serif">150, -79</text>
+<circle cx="342" cy="154" r="3.0" fill="none" stroke="#006d69" stroke-width=".4"/>
+<path d="M340.5 154 h3 M342 152.5 v3" stroke="#006d69" stroke-width=".35"/>
+<text x="346" y="152" font-size="3" fill="#006d69" font-family="sans-serif">152, -24</text>
+<text x="244" y="253" font-size="4" fill="#713900" font-family="sans-serif">bateria</text>
+<circle cx="69" cy="138" r="3.5" fill="none" stroke="#713900" stroke-width=".4"/>
+<path d="M67.5 138 h3 M69 136.5 v3" stroke="#713900" stroke-width=".35"/>
+<text x="73" y="136" font-size="3" fill="#713900" font-family="sans-serif">-121, -8</text>
+<circle cx="292" cy="138" r="3.5" fill="none" stroke="#713900" stroke-width=".4"/>
+<path d="M290.5 138 h3 M292 136.5 v3" stroke="#713900" stroke-width=".35"/>
+<text x="296" y="136" font-size="3" fill="#713900" font-family="sans-serif">102, -8</text>
+<circle cx="62" cy="224" r="3.5" fill="none" stroke="#713900" stroke-width=".4"/>
+<path d="M60.5 224 h3 M62 222.5 v3" stroke="#713900" stroke-width=".35"/>
+<text x="66" y="222" font-size="3" fill="#713900" font-family="sans-serif">-128, -94</text>
+<circle cx="301" cy="224" r="3.5" fill="none" stroke="#713900" stroke-width=".4"/>
+<path d="M299.5 224 h3 M301 222.5 v3" stroke="#713900" stroke-width=".35"/>
+<text x="305" y="222" font-size="3" fill="#713900" font-family="sans-serif">111, -94</text>
+<text x="301" y="253" font-size="4" fill="#7d245a" font-family="sans-serif">cooler</text>
+<circle cx="276" cy="127" r="3.5" fill="none" stroke="#7d245a" stroke-width=".4"/>
+<path d="M274.5 127 h3 M276 125.5 v3" stroke="#7d245a" stroke-width=".35"/>
+<text x="280" y="125" font-size="3" fill="#7d245a" font-family="sans-serif">86, 3</text>
+<circle cx="321" cy="127" r="3.5" fill="none" stroke="#7d245a" stroke-width=".4"/>
+<path d="M319.5 127 h3 M321 125.5 v3" stroke="#7d245a" stroke-width=".35"/>
+<text x="325" y="125" font-size="3" fill="#7d245a" font-family="sans-serif">131, 3</text>
+<circle cx="325" cy="58" r="3.5" fill="none" stroke="#7d245a" stroke-width=".4"/>
+<path d="M323.5 58 h3 M325 56.5 v3" stroke="#7d245a" stroke-width=".35"/>
+<text x="329" y="56" font-size="3" fill="#7d245a" font-family="sans-serif">135, 72</text>
+</svg>
