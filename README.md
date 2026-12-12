@@ -1,6 +1,6 @@
 # Case para servidor Positivo Vision R15
 
-Protótipo v3 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
+Protótipo v4 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
 
 ![Vista explodida](previas/manutencao.png)
 
@@ -10,7 +10,7 @@ Protótipo v3 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou 
 - [Cotas ajustáveis](cad/cotas.json) e [gabarito de apoios em escala 1:1](docs/gabarito-apoios-1-1.svg).
 - [Referência da v2](referencia-v2/r15-v2.md) com a origem das dimensões.
 
-A base mede 352 × 228 × 22 mm. A montagem com as duas laterais mede aproximadamente 358,5 × 228 × 25 mm, sem pés nem botão saliente. As peças encaixam individualmente numa mesa com 370 × 250 mm úteis, sujeito às margens do fatiador.
+A base mede 352 × 228 × 28 mm. A montagem com as duas laterais mede aproximadamente 358,5 × 228 × 31 mm, sem pés nem botão saliente. A v4 acrescenta 6 mm de folga acima dos componentes e quatro rebaixos de Ø16 mm para pés adesivos. As peças encaixam individualmente numa mesa com 370 × 250 mm úteis, sujeito às margens do fatiador.
 
 ## Gerar os arquivos
 

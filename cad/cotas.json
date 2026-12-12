@@ -1,4 +1,6 @@
 {
+  "altura_extra": 6,
+  "pes": {"diametro_rebaixo": 16, "profundidade": 0.8, "x": 149, "y": 92},
   "inserto_m3": {"furo": 4.0},
   "tampa": {
     "janela": [-56, 38, 132, 88],

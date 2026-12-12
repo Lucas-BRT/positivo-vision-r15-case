@@ -23,7 +23,7 @@ As duas laterais saem para fora. A instalação das placas é feita com elas ret
 | Placa-mãe, placa auxiliar, bateria, cooler e SSD | Parafusos e ferragens originais por posição | Identifique rosca, comprimento, apoios e contatos metálicos do chassi antes de aproveitar |
 | Botão | Modelo de painel nominal de 12 mm com a porca do próprio botão, se compatível | O furo é Ø12,3 mm. Confira corpo, terminais e ligação. A montagem do botão original requer medir o suporte dele |
 
-O furo inicial dos insertos na v3 é Ø4,0 mm. Ajuste a cota ao inserto real e teste no mesmo PETG da case. A configuração usa pilotos de Ø1,5 mm nos apoios dos componentes como ponto de partida. Eles precisam ser alterados pela rosca e pela profundidade reais. O comprimento de cada parafuso é determinado com as peças em mãos e com a ponta fora do espaço de placas e bateria. Instale os insertos na carcaça vazia. [Guia do fabricante de insertos](https://www.spirol.com/resources/white-papers/how-to-design-the-proper-hole-for-heat-ultrasonic-inserts/)
+O furo inicial dos insertos na carcaça é Ø4,0 mm. Ajuste a cota ao inserto real e teste no mesmo PETG da case. A configuração usa pilotos de Ø1,5 mm nos apoios dos componentes como ponto de partida. Eles precisam ser alterados pela rosca e pela profundidade reais. O comprimento de cada parafuso é determinado com as peças em mãos e com a ponta fora do espaço de placas e bateria. Instale os insertos na carcaça vazia. [Guia do fabricante de insertos](https://www.spirol.com/resources/white-papers/how-to-design-the-proper-hole-for-heat-ultrasonic-inserts/)
 
 ## Conferência de encaixe
 
@@ -38,3 +38,9 @@ O furo inicial dos insertos na v3 é Ø4,0 mm. Ajuste a cota ao inserto real e t
 ## Impressão e manutenção
 
 A primeira versão é pensada para PETG e mesa aquecida. Fatie cada peça separadamente e confira a orientação da tampa e a necessidade de suporte sob rebaixos. A montagem da tampa tem trilhos localizadores, e a portinhola abre para cima depois de soltar dois parafusos. Desligue e desconecte a bateria antes de remover RAM ou SSD.
+
+## Pés e folga vertical
+
+Quatro rebaixos de Ø16 × 0,8 mm recebem pés de 14–15 mm de diâmetro. Com pés de 4–5 mm de espessura, cerca de 3,2–4,2 mm ficam abaixo da base sem carga. Os centros ficam em X ±149 e Y ±92 mm. Limpe a área antes de colar e teste o adesivo no PETG usado.
+
+A v4 aumenta a altura da base de 22 para 28 mm e a altura externa montada de 25 para 31 mm. As duas laterais crescem acima dos recortes das portas. Os apoios internos e os centros dos conectores mantêm o Z da v3. A nova folga separa a tampa dos componentes e não altera a posição do radiador. Para comparar a refrigeração, registre a temperatura ambiente e a temperatura sob a mesma carga. Observe também se a nova distância entre o blower e a grelha permite que o ar quente volte para a admissão.

@@ -46,17 +46,25 @@ assert len(left_cuts) == 5 and len(right_cuts) == 22
 
 insert = CONFIG["inserto_m3"]
 tampa = CONFIG["tampa"]
-base = """_ext = box(352,228,22) | bevel(vertical,9,8) | bevel(bottom_rim,1.5,3) | move(0,0,11)
-_int = box(347,223,25) | bevel(vertical,6.5,8) | move(0,0,15)
+extra = CONFIG["altura_extra"]
+feet = CONFIG["pes"]
+wall_height = 22 + extra
+base = f"""_ext = box(352,228,{wall_height}) | bevel(vertical,9,8) | bevel(bottom_rim,1.5,3) | move(0,0,{wall_height / 2})
+_int = box(347,223,{25 + extra}) | bevel(vertical,6.5,8) | move(0,0,{15 + extra / 2})
 base = _ext | cut(_int)"""
+for x in (-feet["x"], feet["x"]):
+    for y in (-feet["y"], feet["y"]):
+        depth = feet["profundidade"]
+        base = cut(base, cylinder(x, y, (depth - 1) / 2,
+                                  feet["diametro_rebaixo"], depth + 1))
 for sign in (-1, 1):
-    base = cut(base, box(sign * 175, 5.5, 17, 15, 185, 26))
+    base = cut(base, box(sign * 175, 5.5, 17 + extra / 2, 15, 185, 26 + extra))
     for y in (-96, 103):
         base = add(base, box(sign * 173.5, y, 9, 4, 8, 13))
         base = cut(base, cylinder(sign * 174.5, y, 11.5, insert["furo"], 5.2, "x"))
     for y in (-103, 103):
-        base = add(base, cylinder(sign * 160, y, 11.8, 10.4, 20.4))
-        base = cut(base, cylinder(sign * 160, y, 21, insert["furo"], 8.0))
+        base = add(base, cylinder(sign * 160, y, 11.8 + extra / 2, 10.4, 20.4 + extra))
+        base = cut(base, cylinder(sign * 160, y, 21 + extra, insert["furo"], 8.0))
 
 # Apoios perfurados a partir de uma única face. As cotas vêm da foto e são ajustáveis.
 for group in CONFIG["pontos_de_apoio"].values():
@@ -75,7 +83,7 @@ for sign, name, port_cuts in (
     (-1, "lateral-hdmi", left_cuts),
     (1, "lateral-energia", right_cuts),
 ):
-    panel = f"lateral = box(3,209,18) | bevel(vertical,1.3,3) | move({sign * 177.75},3.5,13)"
+    panel = f"lateral = box(3,209,{18 + extra}) | bevel(vertical,1.3,3) | move({sign * 177.75},3.5,{13 + extra / 2})"
     panel += "\n" + "\n".join(port_cuts)
     for y in (-96, 103):
         panel = cut(panel, cylinder(sign * 177.75, y, 11.5, 3.4, 8, "x"))
@@ -126,12 +134,13 @@ hatch = finish(hatch, "0.37,0.47,0.53")
 write("base", base)
 write("tampa", cover.rstrip() + " | align(z,min,0)\n")
 write("portinhola", hatch.rstrip() + " | align(z,min,0)\n")
-write("montada", base, *panels, cover, hatch)
+write("montada", base, *panels, cover.rstrip() + f" | move(0,0,{extra})\n",
+      hatch.rstrip() + f" | move(0,0,{extra})\n")
 write("manutencao", base,
       panels[0].rstrip() + " | move(-15,0,8)\n",
       panels[1].rstrip() + " | move(15,0,8)\n",
-      cover.rstrip() + " | move(0,0,35)\n",
-      hatch.rstrip() + " | move(0,0,62)\n", "bateria = " + reference_parts)
+      cover.rstrip() + f" | move(0,0,{35 + extra})\n",
+      hatch.rstrip() + f" | move(0,0,{62 + extra})\n", "bateria = " + reference_parts)
 write("amostra-inserto", finish(cut(f"amostra = {box(0, 0, 3, 20, 20, 6)}",
                                    cylinder(0, 0, 5.2, insert["furo"], 6)), "0.46,0.56,0.61"))
 
