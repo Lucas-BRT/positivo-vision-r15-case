@@ -1,8 +1,8 @@
 # Lista de materiais da case Vision R15 v4
 
-A v6 usa 16 [chaves impressas para as emendas](impressao-220.md). Os dez parafusos M3 com insertos da tabela servem à tampa removível, às laterais e à portinhola. Use pés de 5 mm e confira a folga sob as chaves após a montagem.
+A v7 usa 16 [chaves impressas para as emendas](impressao-220.md). Os dez parafusos M3 com insertos da tabela servem à tampa removível, às laterais e à portinhola. Use pés de 5 mm e confira a folga sob as chaves após a montagem.
 
-A base tem 352 × 228 mm em planta. A case montada tem aproximadamente 358,5 × 228 mm com as laterais. Use os [STLs da v6](../modelos/) e siga o [guia para mesa de 220 × 220 mm](impressao-220.md).
+A base tem 352 × 228 mm em planta. A case montada tem aproximadamente 358,5 × 228 mm com as laterais. Use os [STLs da v7](../modelos/) e siga o [guia para mesa de 220 × 220 mm](impressao-220.md).
 
 [Anúncios selecionados e referências de preço no Mercado Livre](compras-mercado-livre.md).
 

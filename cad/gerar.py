@@ -136,7 +136,7 @@ hatch = finish(hatch, "0.37,0.47,0.53")
 write("base", base.rstrip() + " | align(z,min,0)\n")
 write("tampa", cover.rstrip() + " | align(z,min,0)\n")
 write("portinhola", hatch.rstrip() + " | align(z,min,0)\n")
-# Dois trilhos por trecho de emenda. Cada chave captura uma peça em cada lado da junta.
+# Encaixes em duas linhas escalonadas, com transições diagonais no encontro longo.
 track_offsets = (-5.75, 5.75)
 
 
@@ -146,23 +146,27 @@ def prism_xz(x_center, outline, start, end):
 
 
 def key_source(name, allowance):
-    key = f"{name} = box(20,24,2) | bevel(vertical,1.4,4) | move(0,-3,-1)"
+    # O contorno alarga sob as nervuras e afunila perto da pega e da ponta.
+    outline = [(-4.3, -15), (4.3, -15), (9.7, -7.7), (9.7, 6),
+               (6.8, 9), (-6.8, 9), (-9.7, 6), (-9.7, -7.7)]
+    key = f"{name} = extrude2d({outline},-2,0)"
     key = cut(key, cylinder(0, -11, -1, 4.5, 5))
     for x in track_offsets:
         neck = round(1.58 - allowance, 4)
         crown = round(2.43 - allowance, 4)
-        profile = [(-neck, -.35), (neck, -.35), (neck, .06),
-                   (crown, 1.65), (-crown, 1.65), (-neck, .06)]
+        profile = [(-neck - .45, -.48), (neck + .45, -.48), (neck, .18),
+                   (crown, 1.65), (-crown, 1.65), (-neck, .18)]
         key = add(key, prism_xz(x, profile, -7.4, 7.4))
     return finish(key, "0.21,0.61,0.62")
 
 
 def tracks_for(surface):
     settings = division[surface]
-    seam_x, seam_y = settings["corte"]
-    return [(seam_x, y, 0) for y in settings["trilhos_x"]] + [
-        (x, seam_y, 90) for x in settings["trilhos_y"]
-    ]
+    return (
+        [(settings["frente_x"], y, 0) for y in settings["trilhos_frente"]]
+        + [(settings["tras_x"], y, 0) for y in settings["trilhos_tras"]]
+        + [(x, y, -90 if x < 0 else 90) for x, y in settings["unioes_transversais"]]
+    )
 
 
 def place(feature, x, y, z, angle):
@@ -175,28 +179,50 @@ def add_tracks(part, tracks, z):
             channel = [(-1.58, -1), (1.58, -1), (1.58, .06),
                        (2.43, 1.88), (-2.43, 1.88), (-1.58, .06)]
             part = cut(part, place(prism_xz(offset, channel, -11, 8.6), x, y, z, angle))
-            # Entrada mais larga para pousar as duas cabeças antes de deslizar.
             entry = box(offset, -18.4, .38, 5.35, 17.2, 3)
             part = cut(part, place(entry, x, y, z, angle))
     return part
 
 
+def add_lid_gussets(part, tracks, depth):
+    # Dois reforços triangulares nos flancos. A região de entrada continua aberta.
+    for x, y, angle in tracks:
+        for sign in (-1, 1):
+            root_profile = [(round(sign * a, 3), h)
+                            for a, h in [(10.15, .25), (13.6, .25), (11.15, -1.65)]]
+            rib = prism_xz(0, root_profile, -9, 8.3)
+            part = add(part, place(rib, x, y, depth, angle))
+        cap = [(-11.5, 2.72), (11.5, 2.72), (8.9, 3.85), (-8.9, 3.85)]
+        part = add(part, place(prism_xz(0, cap, -27.4, 9.3), x, y, depth, angle))
+    return part
+
+
+def row_mask(line, front, gap):
+    shifted = [(x, round(y + (-gap if front else gap), 4)) for x, y in line]
+    outside = -125 if front else 125
+    return f"extrude2d({shifted + [(190,outside),(-190,outside)]},-5,35)"
+
+
 def quadrants(surface, source, lower):
-    cx, cy = division[surface]["corte"]
+    settings = division[surface]
+    track_layout = tracks_for(surface)
     gap = division["folga_junta"] / 2
     solid = f"_{surface}_trilhos"
     raw = source.replace(f"{surface} =", f"{solid} =", 1).rstrip()
-    raw = add_tracks(raw, tracks_for(surface), lower) + "\n"
+    if surface == "tampa":
+        raw = add_lid_gussets(raw, track_layout, lower)
+    raw = add_tracks(raw, track_layout, lower) + "\n"
     output = []
-    for ix, (x0, x1) in enumerate(((-190, cx - gap), (cx + gap, 190))):
-        for iy, (y0, y1) in enumerate(((-125, cy - gap), (cy + gap, 125))):
-            side = ("esquerda", "direita")[ix]
-            end = ("frente", "tras")[iy]
+    for front, end in ((True, "frente"), (False, "tras")):
+        cx = settings[f"{end}_x"]
+        mask = row_mask(settings["linha"], front, gap)
+        for x0, x1, side, direction in ((-190, cx - gap, "esquerda", -1),
+                                        (cx + gap, 190, "direita", 1)):
             name = f"{surface}_{side}_{end}"
-            clip = box((x0 + x1) / 2, (y0 + y1) / 2, 15, x1 - x0, y1 - y0, 40)
-            quadrant = f"{name} = {solid} | intersect({clip})\n"
+            clip = box((x0 + x1) / 2, 0, 15, x1 - x0, 250, 40)
+            quadrant = f"{name} = {solid} | intersect({mask}) | intersect({clip})\n"
             write(name.replace("_", "-"), raw, quadrant.rstrip() + " | align(z,min,0)\n")
-            output.append((quadrant, -1 if ix == 0 else 1, -1 if iy == 0 else 1))
+            output.append((quadrant, direction, -1 if front else 1))
     return raw, output
 
 

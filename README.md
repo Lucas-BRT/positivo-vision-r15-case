@@ -1,25 +1,25 @@
 # Case para servidor Positivo Vision R15
 
-Protótipo v6 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
+Protótipo v7 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
 
 ## Case montada e vista explodida
 
 | Case montada | Vista explodida |
 |---|---|
-| ![Case v6 montada em vista isométrica](previas/montada.png) | ![Vista explodida da v6 com os quadrantes, as uniões e a eletrônica](previas/manutencao.png) |
+| ![Case v7 montada em vista isométrica](previas/montada.png) | ![Vista explodida da v7 com os quadrantes, as uniões e a eletrônica](previas/manutencao.png) |
 | ![Giro da case montada](previas/montada.gif) | ![Giro da vista explodida](previas/manutencao.gif) |
 
-[Ver detalhe da chave deslizante](previas/junta-deslizante.png)
+[Ver detalhe da chave deslizante](previas/junta-deslizante.png) · [Pesquisa sobre geometria e resistência do PETG](reports/Geometria%20estrutural%20em%20PETG.md)
 
 - [Modelo montado](modelos/montada.glb) e [vista explodida](modelos/manutencao.glb) para abrir no F3D.
-- [STLs](modelos/) da v6 e [guia de impressão em mesa de 220 mm](docs/impressao-220.md).
+- [STLs](modelos/) da v7 e [guia de impressão em mesa de 220 mm](docs/impressao-220.md).
 - [Montagem, ferragens e sequência de testes](docs/montagem.md).
 - [Lista de materiais, quantidades e medidas](docs/lista-de-materiais.md).
 - [Fonte, diagnóstico de desligamento e teste térmico](docs/energia-e-termica.md).
 - [Cotas ajustáveis](cad/cotas.json) e [gabarito de apoios em escala 1:1](docs/gabarito-apoios-1-1.svg).
 - [Referência da v2](referencia-v2/r15-v2.md) com a origem das dimensões.
 
-A base e a tampa são divididas em quatro seções cada para caber numa mesa de 220 × 220 mm. Dezesseis chaves removíveis de cauda de andorinha montam os quadrantes sem ferragens nas emendas. A lateral de 209 mm é a peça mais longa. Para confirmar o encaixe no seu PETG, comece pelas amostras e pelas três chaves do [guia de impressão](docs/impressao-220.md).
+A base e a tampa são divididas em quatro seções cada para caber numa mesa de 220 × 220 mm. As emendas formam encontros em T afastados entre si, com transições diagonais. Dezesseis chaves removíveis de cauda de andorinha prendem as seções. Nervuras triangulares e ressaltos engrossam a região dos trilhos na tampa. A lateral de 209 mm é a peça mais longa. Para confirmar o encaixe no seu PETG, comece pelas amostras e pelas três chaves do [guia de impressão](docs/impressao-220.md).
 
 ## Prévia da versão atual
 

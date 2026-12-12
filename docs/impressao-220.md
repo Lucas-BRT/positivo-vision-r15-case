@@ -1,6 +1,6 @@
-# Impressão da v6 em 220 × 220 × 220 mm
+# Impressão da v7 em 220 × 220 × 220 mm
 
-A v6 divide a base e a tampa em quatro seções cada. **As emendas entre quadrantes montam por encaixe deslizante**, sem as chapas e as 40 fixações metálicas da v5. A portinhola, a tampa principal e as réguas laterais conservam suas fixações removíveis e independentes. Os cortes da tampa passam fora da portinhola e da grelha do cooler.
+A v7 divide a base e a tampa em quatro seções cada. **As emendas entre quadrantes montam por encaixe deslizante**, sem as chapas e as 40 fixações metálicas da v5. A portinhola, a tampa principal e as réguas laterais conservam suas fixações removíveis e independentes. Os cortes da tampa passam fora da portinhola e da grelha do cooler. Os cortes dianteiros e traseiros têm X distintos e terminam na divisão longitudinal, formando dois encontros em T. Pequenos trechos diagonais afastam as transições dos próprios trilhos.
 
 ## Como a junta funciona
 
@@ -8,7 +8,7 @@ A v6 divide a base e a tampa em quatro seções cada. **As emendas entre quadran
 
 Cada chave tem duas nervuras trapezoidais de **cauda de andorinha**, uma de cada lado da emenda. A boca mais larga permite encaixar as nervuras com as peças pousadas. Ao deslizar até o fim, os flancos do trilho capturam as cabeças e resistem à separação lateral e à abertura entre os quadrantes. O batente limita o avanço. O atrito entre chave e trilho retém a chave no sentido de retirada. Use as variantes de ajuste e teste se ela fica no lugar antes da montagem final. A chave pode ser trocada separadamente se desgastar.
 
-Há **duas chaves por trecho de emenda**, oito na base e oito na tampa. O piso ganhou **1,5 mm pelo lado de fora**, somando 4 mm na região plana, para receber os trilhos com material acima deles. Os trilhos têm profundidade nominal de 1,88 mm. As chaves projetam cerca de 2 mm do piso ou da face inferior da tampa. A posição nominal dos componentes e das portas segue a v5.
+Há **oito chaves na base e oito na tampa**. Na v7, elas têm corpo afunilado na pega e pé alargado na transição da nervura para o corpo. As juntas da tampa têm reforços triangulares nos flancos e um ressalto sobre o trilho. A espessura nominal de material diretamente acima do trecho estreito passou de 1,12 para cerca de 1,97 mm, nas regiões sob o ressalto. O piso ganhou **1,5 mm pelo lado de fora**, somando 4 mm na região plana, para receber os trilhos com material acima deles. Os trilhos têm profundidade nominal de 1,88 mm. As chaves projetam cerca de 2 mm do piso ou da face inferior da tampa. A posição nominal dos componentes e das portas segue a v5.
 
 ## Lista de impressão
 
@@ -21,9 +21,9 @@ Há **duas chaves por trecho de emenda**, oito na base e oito na tampa. O piso g
 | `amostra-junta-esquerda.stl`, `amostra-junta-direita.stl` | Uma de cada para testar o encaixe |
 | `amostra-inserto.stl` | Uma para testar os insertos das fixações removíveis |
 
-A chave mede **20 × 24 × 3,65 mm**. As folgas CAD em cada flanco da nervura são **0,12 mm (firme), 0,24 mm (nominal) e 0,36 mm (livre)** em X local do trilho. Elas servem de ponto de partida e dependem da primeira camada e da calibração. A abertura nominal entre quadrantes é **0,25 mm**. [Prusa, folgas e orientação para FDM](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)
+A chave mede **19,4 × 24 × 3,65 mm**. As folgas CAD em cada flanco da nervura são **0,12 mm (firme), 0,24 mm (nominal) e 0,36 mm (livre)** em X local do trilho. Elas servem de ponto de partida e dependem da primeira camada e da calibração. A abertura nominal entre quadrantes é **0,25 mm**. [Prusa, folgas e orientação para FDM](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)
 
-Os arquivos `base.stl` e `tampa.stl` são opções monolíticas para mesas maiores. A maior largura entre as seções da case é de aproximadamente 202,5 mm. A régua de 209 mm deixa 5,5 mm em cada ponta se estiver centrada numa mesa de 220 mm. Confirme as margens da impressora e do fatiador.
+Os arquivos `base.stl` e `tampa.stl` são opções monolíticas para mesas maiores. A maior largura entre as seções da case é de aproximadamente 204,5 mm. A régua de 209 mm deixa 5,5 mm em cada ponta se estiver centrada numa mesa de 220 mm. Confirme as margens da impressora e do fatiador.
 
 ## Montagem e manutenção
 
@@ -36,3 +36,8 @@ Os arquivos `base.stl` e `tampa.stl` são opções monolíticas para mesas maior
 As chaves ainda precisam de teste físico de força e retenção, especialmente com a case aquecida. A posição dos apoios da bateria e das placas, a altura das portas e o acesso ao parafuso do SSD continuam provisórios. Confira o [relatório dimensional](../reports/Medidas%20do%20Vision%20R15.md) e a [lista de materiais](lista-de-materiais.md).
 
 [Montada](../modelos/montada.glb) · [Explodida](../modelos/manutencao.glb) · [Detalhe da junta](../modelos/junta-deslizante.glb)
+
+
+## Comparar a v7 com a v6
+
+Use o mesmo rolo, configuração, orientação e temperatura nas duas impressões. Teste a montagem e a retirada da chave separadamente da flexão. Para flexão, apoie a base nos quatro pés e distribua um peso inerte equivalente ao da eletrônica. Meça a deflexão no centro e a abertura das emendas, e repita na temperatura esperada de serviço. Para torção, simule apoio desigual com um calço estável sob um pé e mantenha a eletrônica fora da case durante a comparação. Confira trincas, deformação residual e recuo das chaves após ciclos de uso. O CAD verifica geometria, e esses ensaios é que permitem comparar rigidez e retenção. [Pesquisa e limites dos estudos](../reports/Geometria%20estrutural%20em%20PETG.md)
