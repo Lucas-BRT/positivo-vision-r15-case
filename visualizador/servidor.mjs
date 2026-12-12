@@ -8,7 +8,8 @@ const directory = fileURLToPath(new URL('.', import.meta.url));
 // Variante a visualizar: node visualizador/servidor.mjs [r15-case|r15-case-slim|placa]
 // Os três projetos ficam em /modelos/<projeto>/<vista>.glb. A variante só define o inicial.
 const variant = process.argv[2] || process.env.VARIANTE || 'r15-case';
-const projects = ['r15-case', 'r15-case-slim', 'placa'];
+const projects = ['r15-case', 'r15-case-slim', 'placa', 'r15-case-slim-v3/a-padrao',
+  'r15-case-slim-v3/b-baixa', 'r15-case-slim-v3/c-ventilada'];
 const routes = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/estilo.css', ['estilo.css', 'text/css']],
@@ -31,7 +32,7 @@ const server = createServer(async (request, response) => {
   }
   let route = routes.get(pathname);
   // /modelos/<projeto>/<vista>.glb serve qualquer projeto. A placa tem um único modelo.
-  const model = pathname.match(/^\/modelos\/([\w-]+)\/(montada|manutencao)\.glb$/);
+  const model = pathname.match(/^\/modelos\/([\w/-]+)\/(montada|manutencao)\.glb$/);
   if (model && projects.includes(model[1])) {
     const name = model[1] === 'placa' ? 'placa' : model[2];
     route = ['../' + model[1] + '/modelos/' + name + '.glb', 'model/gltf-binary'];

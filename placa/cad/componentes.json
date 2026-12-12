@@ -1,39 +1,660 @@
 {
-  "_comentario": "Placa-mae Vision R15 (N15EPE-POWER-FPC / CYD-2P026198). Medidas em mm. X: ao longo da placa, 0 na borda das portas. Y: 0 na borda da dobradica. Z: 0 na face dos componentes. Fonte: foto oxidezap-EB80E892, escala 8,28 px/mm na grade, calibrada pelo SSD 2280 (80 mm) e conferida com o espacamento entre os furos do M.2 (2280 e 2242) e as portas (manual). Confianca: media = posicao XY pela foto (+-1,5 mm), baixa = estimativa, padrao = dimensao de norma.",
-  "placa": {"x": [0, 229], "y": [0, 83], "z": [-1.0, 0], "confianca": "baixa"},
-  "pecas": [
-    {"nome": "hdmi", "x": [-6.3, 6.7], "y": [5.5, 20.5], "z": [0, 5.9], "cor": "metal", "confianca": "media (XY), padrao (secao)"},
-    {"nome": "usb_a_1", "x": [-6.3, 6.7], "y": [27.6, 40.8], "z": [0, 5.8], "cor": "metal", "confianca": "media (XY), padrao (secao)"},
-    {"nome": "usb_a_2", "x": [-6.3, 6.7], "y": [48.1, 61.3], "z": [0, 5.8], "cor": "metal", "confianca": "media (XY), padrao (secao)"},
-    {"nome": "usb_c", "x": [-6.3, 1.0], "y": [67.7, 76.7], "z": [0, 3.3], "cor": "metal", "confianca": "media (XY), padrao (secao)"},
-    {"nome": "fpc_botao_energia", "x": [14.5, 33.2], "y": [13.6, 17.3], "z": [0, 1.8], "cor": "branco", "confianca": "media"},
-    {"nome": "fpc_a", "x": [12.1, 20.5], "y": [77.7, 81.9], "z": [0, 1.8], "cor": "branco", "confianca": "baixa"},
-    {"nome": "wifi_m2_2230", "x": [36.7, 58.7], "y": [13.2, 43.2], "z": [0.6, 3.4], "cor": "azul", "confianca": "media (XY), padrao (22 x 30)"},
-    {"nome": "ite_it8987e", "x": [37.9, 51.9], "y": [60.6, 74.6], "z": [0, 1.6], "cor": "chip", "confianca": "media"},
-    {"nome": "indutor_1", "x": [17.1, 23.5], "y": [35.6, 42.6], "z": [0, 3.0], "cor": "chip", "confianca": "baixa"},
-    {"nome": "indutor_2", "x": [26.0, 32.6], "y": [35.6, 42.6], "z": [0, 3.0], "cor": "chip", "confianca": "baixa"},
-    {"nome": "indutor_3", "x": [52.5, 59.2], "y": [48.1, 54.7], "z": [0, 3.0], "cor": "chip", "confianca": "baixa"},
-    {"nome": "fpc_teclado", "x": [31.0, 58.0], "y": [75.8, 81.9], "z": [0, 2.5], "cor": "branco", "confianca": "media"},
-    {"nome": "m2_2280_soquete", "x": [60.8, 82.8], "y": [71.5, 80.5], "z": [0, 3.0], "cor": "metal", "confianca": "media (XY), baixa (Z)"},
-    {"nome": "ram_soquetes", "x": [111.5, 125.5], "y": [4.6, 72.8], "z": [0, 8.5], "cor": "preto", "confianca": "media (XY), baixa (Z)"},
-    {"nome": "ram_inferior", "x": [84.0, 114.0], "y": [4.5, 74.1], "z": [1.8, 4.9], "cor": "verde", "confianca": "media (XY), padrao 69,6 x 30"},
-    {"nome": "ram_superior", "x": [122.2, 152.2], "y": [4.5, 74.1], "z": [4.9, 8.0], "cor": "verde", "confianca": "media (XY), padrao 69,6 x 30"},
-    {"nome": "fpc_b", "x": [93.0, 104.0], "y": [78.9, 82.5], "z": [0, 1.8], "cor": "branco", "confianca": "baixa"},
-    {"nome": "dissipador_placa", "x": [155.8, 190.0], "y": [17.0, 75.0], "z": [0, 3.2], "cor": "preto", "confianca": "media (XY), baixa (Z)"},
-    {"nome": "dissipador_tubo_lateral", "x": [153.5, 158.5], "y": [17.0, 76.0], "z": [0, 3.2], "cor": "preto", "confianca": "baixa"},
-    {"nome": "dissipador_tubo_topo", "x": [172.0, 229.0], "y": [2.0, 11.0], "z": [0, 3.2], "cor": "preto", "confianca": "baixa"},
-    {"nome": "conector_ventilador", "x": [162.5, 171.5], "y": [2.8, 10.6], "z": [0, 4.0], "cor": "branco", "confianca": "baixa"},
-    {"nome": "indutor_4", "x": [163.0, 169.0], "y": [11.2, 16.7], "z": [0, 3.0], "cor": "chip", "confianca": "baixa"},
-    {"nome": "fpc_c", "x": [166.0, 174.0], "y": [79.5, 83.1], "z": [0, 1.8], "cor": "branco", "confianca": "baixa"},
-    {"nome": "fpc_d", "x": [178.5, 186.9], "y": [79.5, 83.1], "z": [0, 1.8], "cor": "branco", "confianca": "baixa"},
-    {"nome": "conector_bateria", "x": [189.7, 206.6], "y": [75.8, 83.7], "z": [0, 5.5], "cor": "branco", "confianca": "baixa (esta vazio)"}
+ "_comentario": "Placa-mae Vision R15 (N15EPE-POWER-FPC / CYD-2P026198). Medidas em mm. X: ao longo da placa, 0 na borda das portas. Y: 0 na borda da dobradica. Z: 0 na face dos componentes. Fonte: foto oxidezap-EB80E892, escala 8,28 px/mm na grade, calibrada pelo SSD 2280 (80 mm) e conferida com o espacamento entre os furos do M.2 (2280 e 2242) e as portas (manual). Confianca: media = posicao XY pela foto (+-1,5 mm), baixa = estimativa, padrao = dimensao de norma.",
+ "placa": {
+  "x": [
+   0,
+   229
   ],
-  "cilindros": [
-    {"nome": "apoio_m2_2280", "x": 71.8, "y": 1.6, "r": 2.75, "z": [0, 2.7], "confianca": "media (XY), baixa (Z)"},
-    {"nome": "apoio_m2_2242", "x": 71.8, "y": 38.2, "r": 2.75, "z": [0, 2.7], "confianca": "media (XY), baixa (Z)"},
-    {"nome": "parafuso_dissipador_1", "x": 158.3, "y": 19.5, "r": 1.9, "z": [3.2, 3.9], "confianca": "baixa"},
-    {"nome": "parafuso_dissipador_2", "x": 187.5, "y": 19.5, "r": 1.9, "z": [3.2, 3.9], "confianca": "baixa"},
-    {"nome": "parafuso_dissipador_3", "x": 187.5, "y": 72.5, "r": 1.9, "z": [3.2, 3.9], "confianca": "baixa"},
-    {"nome": "parafuso_dissipador_4", "x": 158.3, "y": 72.5, "r": 1.9, "z": [3.2, 3.9], "confianca": "baixa"}
-  ]
+  "y": [
+   0,
+   83
+  ],
+  "z": [
+   -1.0,
+   0
+  ],
+  "confianca": "baixa",
+  "tipo": "placa"
+ },
+ "pecas": [
+  {
+   "nome": "hdmi",
+   "x": [
+    -6.3,
+    6.7
+   ],
+   "y": [
+    5.5,
+    20.5
+   ],
+   "z": [
+    0,
+    5.9
+   ],
+   "cor": "metal",
+   "confianca": "media (XY), padrao (secao)",
+   "tipo": "conector_porta"
+  },
+  {
+   "nome": "usb_a_1",
+   "x": [
+    -6.3,
+    6.7
+   ],
+   "y": [
+    27.6,
+    40.8
+   ],
+   "z": [
+    0,
+    5.8
+   ],
+   "cor": "metal",
+   "confianca": "media (XY), padrao (secao)",
+   "tipo": "conector_porta"
+  },
+  {
+   "nome": "usb_a_2",
+   "x": [
+    -6.3,
+    6.7
+   ],
+   "y": [
+    48.1,
+    61.3
+   ],
+   "z": [
+    0,
+    5.8
+   ],
+   "cor": "metal",
+   "confianca": "media (XY), padrao (secao)",
+   "tipo": "conector_porta"
+  },
+  {
+   "nome": "usb_c",
+   "x": [
+    -6.3,
+    1.0
+   ],
+   "y": [
+    67.7,
+    76.7
+   ],
+   "z": [
+    0,
+    3.3
+   ],
+   "cor": "metal",
+   "confianca": "media (XY), padrao (secao)",
+   "tipo": "conector_porta"
+  },
+  {
+   "nome": "fpc_botao_energia",
+   "x": [
+    14.5,
+    33.2
+   ],
+   "y": [
+    13.6,
+    17.3
+   ],
+   "z": [
+    0,
+    1.8
+   ],
+   "cor": "branco",
+   "confianca": "media",
+   "tipo": "flat"
+  },
+  {
+   "nome": "fpc_a",
+   "x": [
+    12.1,
+    20.5
+   ],
+   "y": [
+    77.7,
+    81.9
+   ],
+   "z": [
+    0,
+    1.8
+   ],
+   "cor": "branco",
+   "confianca": "baixa",
+   "tipo": "flat"
+  },
+  {
+   "nome": "wifi_m2_2230",
+   "x": [
+    36.7,
+    58.7
+   ],
+   "y": [
+    13.2,
+    43.2
+   ],
+   "z": [
+    0.6,
+    3.4
+   ],
+   "cor": "azul",
+   "confianca": "media (XY), padrao (22 x 30)",
+   "tipo": "modulo_slot"
+  },
+  {
+   "nome": "ite_it8987e",
+   "x": [
+    37.9,
+    51.9
+   ],
+   "y": [
+    60.6,
+    74.6
+   ],
+   "z": [
+    0,
+    1.6
+   ],
+   "cor": "chip",
+   "confianca": "media",
+   "tipo": "componente"
+  },
+  {
+   "nome": "indutor_1",
+   "x": [
+    17.1,
+    23.5
+   ],
+   "y": [
+    35.6,
+    42.6
+   ],
+   "z": [
+    0,
+    3.0
+   ],
+   "cor": "chip",
+   "confianca": "baixa",
+   "tipo": "componente"
+  },
+  {
+   "nome": "indutor_2",
+   "x": [
+    26.0,
+    32.6
+   ],
+   "y": [
+    35.6,
+    42.6
+   ],
+   "z": [
+    0,
+    3.0
+   ],
+   "cor": "chip",
+   "confianca": "baixa",
+   "tipo": "componente"
+  },
+  {
+   "nome": "indutor_3",
+   "x": [
+    52.5,
+    59.2
+   ],
+   "y": [
+    48.1,
+    54.7
+   ],
+   "z": [
+    0,
+    3.0
+   ],
+   "cor": "chip",
+   "confianca": "baixa",
+   "tipo": "componente"
+  },
+  {
+   "nome": "fpc_teclado",
+   "x": [
+    31.0,
+    58.0
+   ],
+   "y": [
+    75.8,
+    81.9
+   ],
+   "z": [
+    0,
+    2.5
+   ],
+   "cor": "branco",
+   "confianca": "media",
+   "tipo": "flat"
+  },
+  {
+   "nome": "m2_2280_soquete",
+   "x": [
+    60.8,
+    82.8
+   ],
+   "y": [
+    71.5,
+    80.5
+   ],
+   "z": [
+    0,
+    3.0
+   ],
+   "cor": "metal",
+   "confianca": "media (XY), baixa (Z)",
+   "tipo": "modulo_slot"
+  },
+  {
+   "nome": "ram_soquetes",
+   "x": [
+    111.5,
+    125.5
+   ],
+   "y": [
+    4.6,
+    72.8
+   ],
+   "z": [
+    0,
+    8.5
+   ],
+   "cor": "preto",
+   "confianca": "media (XY), baixa (Z)",
+   "tipo": "memoria"
+  },
+  {
+   "nome": "ram_inferior",
+   "x": [
+    84.0,
+    114.0
+   ],
+   "y": [
+    4.5,
+    74.1
+   ],
+   "z": [
+    1.8,
+    4.9
+   ],
+   "cor": "verde",
+   "confianca": "media (XY), padrao 69,6 x 30",
+   "tipo": "memoria"
+  },
+  {
+   "nome": "ram_superior",
+   "x": [
+    122.2,
+    152.2
+   ],
+   "y": [
+    4.5,
+    74.1
+   ],
+   "z": [
+    4.9,
+    8.0
+   ],
+   "cor": "verde",
+   "confianca": "media (XY), padrao 69,6 x 30",
+   "tipo": "memoria"
+  },
+  {
+   "nome": "fpc_b",
+   "x": [
+    93.0,
+    104.0
+   ],
+   "y": [
+    78.9,
+    82.5
+   ],
+   "z": [
+    0,
+    1.8
+   ],
+   "cor": "branco",
+   "confianca": "baixa",
+   "tipo": "flat"
+  },
+  {
+   "nome": "dissipador_placa",
+   "x": [
+    155.8,
+    190.0
+   ],
+   "y": [
+    17.0,
+    75.0
+   ],
+   "z": [
+    0,
+    3.2
+   ],
+   "cor": "preto",
+   "confianca": "media (XY), baixa (Z)",
+   "tipo": "dissipador"
+  },
+  {
+   "nome": "dissipador_tubo_lateral",
+   "x": [
+    153.5,
+    158.5
+   ],
+   "y": [
+    17.0,
+    76.0
+   ],
+   "z": [
+    0,
+    3.2
+   ],
+   "cor": "preto",
+   "confianca": "baixa",
+   "tipo": "dissipador"
+  },
+  {
+   "nome": "dissipador_tubo_topo",
+   "x": [
+    172.0,
+    229.0
+   ],
+   "y": [
+    2.0,
+    11.0
+   ],
+   "z": [
+    0,
+    3.2
+   ],
+   "cor": "preto",
+   "confianca": "baixa",
+   "tipo": "dissipador"
+  },
+  {
+   "nome": "conector_ventilador",
+   "x": [
+    162.5,
+    171.5
+   ],
+   "y": [
+    2.8,
+    10.6
+   ],
+   "z": [
+    0,
+    4.0
+   ],
+   "cor": "branco",
+   "confianca": "baixa",
+   "tipo": "conector_interno"
+  },
+  {
+   "nome": "indutor_4",
+   "x": [
+    163.0,
+    169.0
+   ],
+   "y": [
+    11.2,
+    16.7
+   ],
+   "z": [
+    0,
+    3.0
+   ],
+   "cor": "chip",
+   "confianca": "baixa",
+   "tipo": "componente"
+  },
+  {
+   "nome": "fpc_c",
+   "x": [
+    166.0,
+    174.0
+   ],
+   "y": [
+    79.5,
+    83.1
+   ],
+   "z": [
+    0,
+    1.8
+   ],
+   "cor": "branco",
+   "confianca": "baixa",
+   "tipo": "flat"
+  },
+  {
+   "nome": "fpc_d",
+   "x": [
+    178.5,
+    186.9
+   ],
+   "y": [
+    79.5,
+    83.1
+   ],
+   "z": [
+    0,
+    1.8
+   ],
+   "cor": "branco",
+   "confianca": "baixa",
+   "tipo": "flat"
+  },
+  {
+   "nome": "conector_bateria",
+   "x": [
+    189.7,
+    206.6
+   ],
+   "y": [
+    75.8,
+    83.7
+   ],
+   "z": [
+    0,
+    5.5
+   ],
+   "cor": "branco",
+   "confianca": "baixa (esta vazio)",
+   "tipo": "conector_interno"
+  },
+  {
+   "nome": "flat_power_fpc",
+   "x": [
+    17.0,
+    31.0
+   ],
+   "y": [
+    -4.0,
+    13.8
+   ],
+   "z": [
+    0,
+    0.35
+   ],
+   "cor": "preto",
+   "confianca": "baixa (cabo POWER-FPC, lado 10 DB e lado 30 MB, foto 93B6ABF3)",
+   "tipo": "flat"
+  },
+  {
+   "nome": "placa_botao_db",
+   "x": [
+    -2.0,
+    43.0
+   ],
+   "y": [
+    -13.0,
+    -3.5
+   ],
+   "z": [
+    -0.8,
+    0.8
+   ],
+   "cor": "pcb",
+   "tipo": "modulo_externo",
+   "confianca": "baixa (fora da placa, no lado da dobradica; botao nao visto)"
+  },
+  {
+   "nome": "blower_carcaca",
+   "x": [
+    220.0,
+    288.0
+   ],
+   "y": [
+    6.0,
+    83.0
+   ],
+   "z": [
+    0,
+    10.0
+   ],
+   "cor": "preto",
+   "tipo": "cooler",
+   "confianca": "baixa (foto 131887A2, com perspectiva)"
+  },
+  {
+   "nome": "blower_aletas",
+   "x": [
+    288.0,
+    296.0
+   ],
+   "y": [
+    10.0,
+    60.0
+   ],
+   "z": [
+    0,
+    9.0
+   ],
+   "cor": "metal",
+   "tipo": "cooler",
+   "confianca": "baixa"
+  },
+  {
+   "nome": "dissipador_tubo_ate_cooler",
+   "x": [
+    229.0,
+    290.0
+   ],
+   "y": [
+    2.0,
+    11.0
+   ],
+   "z": [
+    0,
+    3.2
+   ],
+   "cor": "preto",
+   "confianca": "baixa",
+   "tipo": "dissipador"
+  }
+ ],
+ "cilindros": [
+  {
+   "nome": "apoio_m2_2280",
+   "x": 71.8,
+   "y": 1.6,
+   "r": 2.75,
+   "z": [
+    0,
+    2.7
+   ],
+   "confianca": "media (XY), baixa (Z)",
+   "tipo": "fixacao"
+  },
+  {
+   "nome": "apoio_m2_2242",
+   "x": 71.8,
+   "y": 38.2,
+   "r": 2.75,
+   "z": [
+    0,
+    2.7
+   ],
+   "confianca": "media (XY), baixa (Z)",
+   "tipo": "fixacao"
+  },
+  {
+   "nome": "parafuso_dissipador_1",
+   "x": 158.3,
+   "y": 19.5,
+   "r": 1.9,
+   "z": [
+    3.2,
+    3.9
+   ],
+   "confianca": "baixa",
+   "tipo": "fixacao"
+  },
+  {
+   "nome": "parafuso_dissipador_2",
+   "x": 187.5,
+   "y": 19.5,
+   "r": 1.9,
+   "z": [
+    3.2,
+    3.9
+   ],
+   "confianca": "baixa",
+   "tipo": "fixacao"
+  },
+  {
+   "nome": "parafuso_dissipador_3",
+   "x": 187.5,
+   "y": 72.5,
+   "r": 1.9,
+   "z": [
+    3.2,
+    3.9
+   ],
+   "confianca": "baixa",
+   "tipo": "fixacao"
+  },
+  {
+   "nome": "parafuso_dissipador_4",
+   "x": 158.3,
+   "y": 72.5,
+   "r": 1.9,
+   "z": [
+    3.2,
+    3.9
+   ],
+   "confianca": "baixa",
+   "tipo": "fixacao"
+  },
+  {
+   "nome": "blower_rotor",
+   "x": 254.0,
+   "y": 44.5,
+   "r": 20.0,
+   "z": [
+    10.0,
+    10.8
+   ],
+   "tipo": "cooler",
+   "confianca": "baixa"
+  }
+ ],
+ "_tipos": {
+  "placa": "PCB",
+  "conector_porta": "HDMI/USB soldados na borda",
+  "conector_interno": "conectores de cabo internos",
+  "flat": "conectores FPC/FFC e cabos flat",
+  "modulo_slot": "M.2 e Wi-Fi",
+  "memoria": "SO-DIMM",
+  "dissipador": "cobre, heatpipe e placa",
+  "cooler": "blower e aletas",
+  "componente": "chips e indutores",
+  "fixacao": "apoios M.2, parafusos",
+  "modulo_externo": "placa filha ligada por flat"
+ }
 }
