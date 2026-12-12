@@ -2,7 +2,12 @@
 
 Protótipo v5 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou teclado. A carcaça prevê a bateria, as duas placas, o SSD, a RAM, o conjunto térmico, os alto-falantes e as antenas originais. Todas as portas têm recortes separados.
 
-![Vista explodida](previas/manutencao.png)
+## Case montada e vista explodida
+
+| Case montada | Vista explodida |
+|---|---|
+| ![Case v5 montada em vista isométrica](previas/montada.png) | ![Vista explodida da v5 com os quadrantes, as uniões e a eletrônica](previas/manutencao.png) |
+| ![Giro da case montada](previas/montada.gif) | ![Giro da vista explodida](previas/manutencao.gif) |
 
 - [Modelo montado](modelos/montada.glb) e [vista explodida](modelos/manutencao.glb) para abrir no F3D.
 - [STLs](modelos/) da v5 e [guia de impressão em mesa de 220 mm](docs/impressao-220.md).
@@ -22,7 +27,7 @@ Abra `./abrir-previa.sh` para acompanhar `modelos/montada.glb` no F3D. Sempre qu
 
 ## Gerar os arquivos
 
-Use Python 3.9+ e o binário oficial Sculta/Forma 0.4.6. O script escreve as fontes Forma em `cad/`, os STLs e GLBs em `modelos/` e as imagens em `previas/`.
+Use Python 3.9+, FFmpeg e o binário oficial Sculta/Forma 0.4.6. O script escreve as fontes Forma em `cad/`, os STLs e GLBs em `modelos/` e atualiza os PNGs e GIFs em `previas/` a partir das mesmas cenas do CAD. Ao publicar uma revisão, inclua os arquivos de prévia regenerados no mesmo commit.
 
 ```bash
 FORMA=/caminho/para/forma ./gerar-modelos.sh
