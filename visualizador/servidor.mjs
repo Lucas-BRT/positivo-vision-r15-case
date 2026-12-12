@@ -9,6 +9,7 @@ const directory = fileURLToPath(new URL('.', import.meta.url));
 // Os três projetos ficam em /modelos/<projeto>/<vista>.glb. A variante só define o inicial.
 const variant = process.argv[2] || process.env.VARIANTE || 'r15-case';
 const projects = ['r15-case', 'r15-case-slim', 'placa', 'r15-case-slim-v3/a-padrao',
+  'r15-case-reta/a-padrao', 'r15-case-reta/b-baixa', 'r15-case-reta/c-ventilada',
   'r15-case-slim-v3/b-baixa', 'r15-case-slim-v3/c-ventilada'];
 const routes = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],

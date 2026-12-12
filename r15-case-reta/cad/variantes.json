@@ -1,0 +1,18 @@
+{
+  "a-padrao": {},
+  "b-baixa": {
+    "altura_extra": 2
+  },
+  "c-ventilada": {
+    "ventilacao": {
+      "raio": 36,
+      "dissipador_x": [
+        17.15,
+        22.15,
+        27.15
+      ],
+      "dissipador_y": 38,
+      "dissipador_comp": 56
+    }
+  }
+}

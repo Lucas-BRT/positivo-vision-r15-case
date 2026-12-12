@@ -1,0 +1,223 @@
+{
+  "contorno": {
+    "x": 157,
+    "y_tras": 113,
+    "y_frente": -14
+  },
+  "divisao": {
+    "folga_junta": 0.25,
+    "x": 54,
+    "unioes_y": [
+      16,
+      52,
+      88
+    ],
+    "reforco_fundo": 1.5,
+    "folgas_chave": {
+      "firme": 0.12,
+      "nominal": 0.24,
+      "livre": 0.36
+    }
+  },
+  "altura_extra": 6,
+  "pes": {
+    "diametro_rebaixo": 16,
+    "profundidade": 0.8,
+    "pontos": [
+      [
+        -130,
+        -2
+      ],
+      [
+        -130,
+        98
+      ],
+      [
+        130,
+        98
+      ],
+      [
+        130,
+        -2
+      ]
+    ]
+  },
+  "inserto_m3": {
+    "furo": 4.0
+  },
+  "laterais": {
+    "esquerda": {
+      "y0": -9,
+      "y1": 100,
+      "corte_y0": -5,
+      "corte_y1": 96,
+      "parafusos_y": [
+        0,
+        88
+      ]
+    },
+    "direita": {
+      "y0": 10,
+      "y1": 90,
+      "corte_y0": 14,
+      "corte_y1": 86,
+      "parafusos_y": [
+        18,
+        82
+      ]
+    }
+  },
+  "exaustao": {
+    "y0": 25,
+    "passo": 4.35,
+    "quantidade": 12
+  },
+  "tampa": {
+    "janela": [
+      -49.85,
+      40,
+      124,
+      84
+    ],
+    "parafusos_portinhola": [
+      [
+        -49.85,
+        2
+      ],
+      [
+        -49.85,
+        78
+      ]
+    ],
+    "postes": [
+      [
+        -146,
+        -6
+      ],
+      [
+        -146,
+        103
+      ],
+      [
+        146,
+        103
+      ],
+      [
+        146,
+        -6
+      ]
+    ],
+    "botao": {
+      "x": -119.85,
+      "y": 92,
+      "furo": 7.0,
+      "moldura": [
+        26,
+        18,
+        5
+      ],
+      "cavidade": [
+        22,
+        14
+      ],
+      "saida_flat": 12
+    }
+  },
+  "ventilacao": {
+    "x": 109.15,
+    "y": 39,
+    "raio": 30
+  },
+  "pontos_de_apoio": {
+    "placa_mae": {
+      "diametro_piloto": 1.5,
+      "profundidade_piloto": 2.7,
+      "pontos": [
+        [
+          -137.85,
+          3.5,
+          6.4,
+          7
+        ],
+        [
+          -136.85,
+          39,
+          6.4,
+          7
+        ],
+        [
+          -118.85,
+          39,
+          6.4,
+          7
+        ],
+        [
+          13.45,
+          63,
+          6.4,
+          7
+        ],
+        [
+          40.15,
+          63,
+          6.4,
+          7
+        ],
+        [
+          40.15,
+          11.5,
+          6.4,
+          7
+        ],
+        [
+          13.45,
+          11.5,
+          6.4,
+          7
+        ]
+      ]
+    },
+    "placa_botao": {
+      "diametro_piloto": 1.5,
+      "profundidade_piloto": 2.7,
+      "pontos": [
+        [
+          -141.85,
+          91.5,
+          6.4,
+          6
+        ],
+        [
+          -103.85,
+          91.5,
+          6.4,
+          6
+        ]
+      ]
+    },
+    "cooler": {
+      "diametro_piloto": 1.5,
+      "profundidade_piloto": 2.6,
+      "pontos": [
+        [
+          81.15,
+          5,
+          6.4,
+          7
+        ],
+        [
+          137.15,
+          5,
+          6.4,
+          7
+        ],
+        [
+          137.15,
+          73,
+          6.4,
+          7
+        ]
+      ]
+    }
+  }
+}
