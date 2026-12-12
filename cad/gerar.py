@@ -47,15 +47,17 @@ assert len(left_cuts) == 5 and len(right_cuts) == 22
 insert = CONFIG["inserto_m3"]
 tampa = CONFIG["tampa"]
 extra = CONFIG["altura_extra"]
+division = CONFIG["divisao"]
+reinforcement = division["reforco_fundo"]
 feet = CONFIG["pes"]
 wall_height = 22 + extra
-base = f"""_ext = box(352,228,{wall_height}) | bevel(vertical,9,8) | bevel(bottom_rim,1.5,3) | move(0,0,{wall_height / 2})
+base = f"""_ext = box(352,228,{wall_height + reinforcement}) | bevel(vertical,9,8) | bevel(bottom_rim,1.5,3) | move(0,0,{(wall_height - reinforcement) / 2})
 _int = box(347,223,{25 + extra}) | bevel(vertical,6.5,8) | move(0,0,{15 + extra / 2})
 base = _ext | cut(_int)"""
 for x in (-feet["x"], feet["x"]):
     for y in (-feet["y"], feet["y"]):
         depth = feet["profundidade"]
-        base = cut(base, cylinder(x, y, (depth - 1) / 2,
+        base = cut(base, cylinder(x, y, -reinforcement + (depth - 1) / 2,
                                   feet["diametro_rebaixo"], depth + 1))
 for sign in (-1, 1):
     base = cut(base, box(sign * 175, 5.5, 17 + extra / 2, 15, 185, 26 + extra))
@@ -131,41 +133,60 @@ for i in range(12):
     hatch = cut(hatch, box(-79 + i * 4.1, 49, 23.5, 2.65, 28, 7))
 cover = finish(cover, "0.46,0.56,0.61")
 hatch = finish(hatch, "0.37,0.47,0.53")
-write("base", base)
+write("base", base.rstrip() + " | align(z,min,0)\n")
 write("tampa", cover.rstrip() + " | align(z,min,0)\n")
 write("portinhola", hatch.rstrip() + " | align(z,min,0)\n")
-# As cinco chapas por superfície atravessam as juntas. O centro liga as quatro seções.
-division = CONFIG["divisao"]
-bolt_offsets = [(x, y) for x in (-8, 8) for y in (-8, 8)]
-pin_offsets = [(-4, -4), (4, 4)]
-bridge = f"uniao = {box(0, 0, -1.75, 28, 28, 3.5)}"
-for x, y in bolt_offsets:
-    bridge = cut(bridge, cylinder(x, y, -1.75, 3.4, 6))
-    bridge = cut(bridge, f"cyl(3.35,3.15,segs=6,rot=(0,0,30)) | move({x},{y},-1.075)")
-for x, y in pin_offsets:
-    bridge = add(bridge, cylinder(x, y, 0.4, 2.5, 1.4))
-bridge = finish(bridge, "0.22,0.55,0.60")
-write("chapa-uniao", bridge.rstrip() + " | align(z,min,0)\n")
+# Dois trilhos por trecho de emenda. Cada chave captura uma peça em cada lado da junta.
+track_offsets = (-5.75, 5.75)
 
 
-def add_joinery(part, centers, lower, upper):
-    for cx, cy in centers:
-        for dx, dy in bolt_offsets:
-            x, y = cx + dx, cy + dy
-            part = cut(part, cylinder(x, y, upper - 1.5, 3.4, 6))
-            part = cut(part, f"cone(1.48,3.45,1.97) | move({x},{y},{upper - .735})")
-        for dx, dy in pin_offsets:
-            part = cut(part, cylinder(cx + dx, cy + dy, lower + .22, 3, 2.1))
+def prism_xz(x_center, outline, start, end):
+    profile = [(round(x + x_center, 4), z) for x, z in outline]
+    return f"extrude2d({profile},{-end},{-start}) | rot(90,0,0)"
+
+
+def key_source(name, allowance):
+    key = f"{name} = box(20,24,2) | bevel(vertical,1.4,4) | move(0,-3,-1)"
+    key = cut(key, cylinder(0, -11, -1, 4.5, 5))
+    for x in track_offsets:
+        neck = round(1.58 - allowance, 4)
+        crown = round(2.43 - allowance, 4)
+        profile = [(-neck, -.35), (neck, -.35), (neck, .06),
+                   (crown, 1.65), (-crown, 1.65), (-neck, .06)]
+        key = add(key, prism_xz(x, profile, -7.4, 7.4))
+    return finish(key, "0.21,0.61,0.62")
+
+
+def tracks_for(surface):
+    settings = division[surface]
+    seam_x, seam_y = settings["corte"]
+    return [(seam_x, y, 0) for y in settings["trilhos_x"]] + [
+        (x, seam_y, 90) for x in settings["trilhos_y"]
+    ]
+
+
+def place(feature, x, y, z, angle):
+    return f"{feature} | rot(0,0,{angle}) | move({x},{y},{z})"
+
+
+def add_tracks(part, tracks, z):
+    for x, y, angle in tracks:
+        for offset in track_offsets:
+            channel = [(-1.58, -1), (1.58, -1), (1.58, .06),
+                       (2.43, 1.88), (-2.43, 1.88), (-1.58, .06)]
+            part = cut(part, place(prism_xz(offset, channel, -11, 8.6), x, y, z, angle))
+            # Entrada mais larga para pousar as duas cabeças antes de deslizar.
+            entry = box(offset, -18.4, .38, 5.35, 17.2, 3)
+            part = cut(part, place(entry, x, y, z, angle))
     return part
 
 
-def quadrants(surface, source, lower, upper):
-    settings = division[surface]
-    cx, cy = settings["corte"]
+def quadrants(surface, source, lower):
+    cx, cy = division[surface]["corte"]
     gap = division["folga_junta"] / 2
-    solid = f"_{surface}_furada"
+    solid = f"_{surface}_trilhos"
     raw = source.replace(f"{surface} =", f"{solid} =", 1).rstrip()
-    raw = add_joinery(raw, settings["centros"], lower, upper) + "\n"
+    raw = add_tracks(raw, tracks_for(surface), lower) + "\n"
     output = []
     for ix, (x0, x1) in enumerate(((-190, cx - gap), (cx + gap, 190))):
         for iy, (y0, y1) in enumerate(((-125, cy - gap), (cy + gap, 125))):
@@ -179,15 +200,11 @@ def quadrants(surface, source, lower, upper):
     return raw, output
 
 
-base_source, base_quads = quadrants("base", base, 0, 2.5)
-lid_source, lid_quads = quadrants("tampa", cover, 22, 25)
-
-
-def bridge_instances(surface, height, spread=0):
-    return [
-        f"uniao_{surface}_{index} = _chapa | move({x},{y},{height + spread})\n"
-        for index, (x, y) in enumerate(division[surface]["centros"], 1)
-    ]
+base_source, base_quads = quadrants("base", base, -reinforcement)
+lid_source, lid_quads = quadrants("tampa", cover, 22)
+for fit, allowance in division["folgas_chave"].items():
+    key = key_source("chave", allowance)
+    write(f"chave-{fit}", key.rstrip() + " | align(z,min,0)\n")
 
 
 def placed(quads, height=0, spread=0):
@@ -195,24 +212,35 @@ def placed(quads, height=0, spread=0):
             for part, sx, sy in quads]
 
 
-bridge_source = bridge.replace("uniao =", "_chapa =", 1)
-write("montada", base_source, lid_source, bridge_source, *placed(base_quads),
+def keys(surface, height, offset=0):
+    return [
+        f"chave_{surface}_{index} = " + place("_chave", x, y, height + offset, angle) + "\n"
+        for index, (x, y, angle) in enumerate(tracks_for(surface), 1)
+    ]
+
+
+key = key_source("_chave", division["folgas_chave"]["nominal"])
+write("montada", base_source, lid_source, key, *placed(base_quads),
       *panels, *placed(lid_quads, extra), hatch.rstrip() + f" | move(0,0,{extra})\n",
-      *bridge_instances("base", 0), *bridge_instances("tampa", 22 + extra))
-write("manutencao", base_source, lid_source, bridge_source, *placed(base_quads, spread=6),
+      *keys("base", -reinforcement), *keys("tampa", 22 + extra))
+write("manutencao", base_source, lid_source, key, *placed(base_quads, spread=7),
       panels[0].rstrip() + " | move(-20,0,8)\n",
       panels[1].rstrip() + " | move(20,0,8)\n",
-      *placed(lid_quads, 35 + extra, 10),
+      *placed(lid_quads, 35 + extra, 11),
       hatch.rstrip() + f" | move(0,0,{62 + extra})\n",
-      *bridge_instances("base", 0, -12), *bridge_instances("tampa", 22, 25 + extra),
+      *keys("base", -reinforcement, -11), *keys("tampa", 22, 25 + extra),
       "bateria = " + reference_parts)
 
-# Dois cupões reproduzem o piso e a emenda fora da case.
-coupon = f"_cupom = {box(0, 0, 1.25, 32, 32, 2.5)}"
-coupon = add_joinery(coupon, [(0, 0)], 0, 2.5) + "\n"
+# Cupões de 3 mm para testar a junta em ambas as faces sem imprimir quadrantes.
+coupon = f"_cupom = {box(0, -8, 1.5, 38, 48, 3)}"
+coupon = add_tracks(coupon, [(0, 0, 0)], 0) + "\n"
 for side, sign in (("esquerda", -1), ("direita", 1)):
-    clip = box(sign * 10.0625, 0, 1.25, 19.875, 40, 6)
+    clip = box(sign * 10.0625, -8, 1.5, 19.875, 50, 6)
     write(f"amostra-junta-{side}", coupon, f"cupom = _cupom | intersect({clip})\n")
+write("junta-deslizante", coupon, key,
+      "amostra_esquerda = _cupom | intersect(box(20,50,6) | move(-10.125,-8,1.5)) | rot(180,0,0)\n",
+      "amostra_direita = _cupom | intersect(box(20,50,6) | move(10.125,-8,1.5)) | rot(180,0,0)\n",
+      "chave = _chave | move(0,-16,-10) | rot(180,0,0)\n")
 write("amostra-inserto", finish(cut(f"amostra = {box(0, 0, 3, 20, 20, 6)}",
                                    cylinder(0, 0, 5.2, insert["furo"], 6)), "0.46,0.56,0.61"))
 

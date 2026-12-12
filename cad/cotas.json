@@ -1,8 +1,48 @@
 {
   "divisao": {
     "folga_junta": 0.25,
-    "base": {"corte": [18, -17], "centros": [[18, -82], [18, 85], [-120, -17], [122, -17], [18, -17]]},
-    "tampa": {"corte": [27, -24], "centros": [[27, -83], [27, 85], [-132, -24], [94, -24], [27, -24]]}
+    "base": {
+      "corte": [
+        18,
+        -17
+      ],
+      "trilhos_x": [
+        -80,
+        -43,
+        22,
+        73
+      ],
+      "trilhos_y": [
+        -130,
+        -52,
+        65,
+        130
+      ]
+    },
+    "tampa": {
+      "corte": [
+        27,
+        -24
+      ],
+      "trilhos_x": [
+        -80,
+        -43,
+        22,
+        73
+      ],
+      "trilhos_y": [
+        -132,
+        -52,
+        66,
+        130
+      ]
+    },
+    "reforco_fundo": 1.5,
+    "folgas_chave": {
+      "firme": 0.12,
+      "nominal": 0.24,
+      "livre": 0.36
+    }
   },
   "altura_extra": 6,
   "pes": {"diametro_rebaixo": 16, "profundidade": 0.8, "x": 149, "y": 92},

@@ -1,8 +1,8 @@
 # Lista de materiais da case Vision R15 v4
 
-A v5 tem uma [lista de ferragens adicional para as emendas](impressao-220.md). As medidas abaixo também se aplicam à v5, com pés de pelo menos 5 mm de espessura para livrar as chapas inferiores.
+A v6 usa 16 [chaves impressas para as emendas](impressao-220.md). Os dez parafusos M3 com insertos da tabela servem à tampa removível, às laterais e à portinhola. Use pés de 5 mm e confira a folga sob as chaves após a montagem.
 
-A montagem mede aproximadamente **358,5 × 228 × 31 mm**, sem pés nem botão. Use os [STLs da v4](../modelos/) e uma área útil de pelo menos **370 × 250 mm**. A espessura e o diâmetro medidos no protótipo devem prevalecer na compra de ferragens.
+A base tem 352 × 228 mm em planta. A case montada tem aproximadamente 358,5 × 228 mm com as laterais. Use os [STLs da v6](../modelos/) e siga o [guia para mesa de 220 × 220 mm](impressao-220.md).
 
 [Anúncios selecionados e referências de preço no Mercado Livre](compras-mercado-livre.md).
 

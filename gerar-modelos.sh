@@ -11,11 +11,11 @@ fi
 python3 cad/gerar.py
 for part in base tampa portinhola lateral-hdmi lateral-energia amostra-inserto \
     base-{esquerda,direita}-{frente,tras} tampa-{esquerda,direita}-{frente,tras} \
-    chapa-uniao amostra-junta-{esquerda,direita}; do
+    chave-{firme,nominal,livre} amostra-junta-{esquerda,direita}; do
     "$forma" eval --out "modelos/$part.stl" "cad/$part.forma"
     "$forma" inspect --unit mm "modelos/$part.stl"
 done
-for scene in montada manutencao; do
+for scene in montada manutencao junta-deslizante; do
     "$forma" eval --scene --out "modelos/$scene.glb" --render "previas/$scene.png" \
         --view iso --size 1200 "cad/$scene.forma"
 done

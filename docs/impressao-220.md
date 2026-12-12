@@ -1,6 +1,14 @@
-# Impressão da v5 em 220 × 220 × 220 mm
+# Impressão da v6 em 220 × 220 × 220 mm
 
-A v5 divide a base e a tampa em quatro seções cada. Os cortes da tampa passam fora da janela de manutenção e da grelha do cooler. As laterais de portas continuam inteiras, com 209 mm, e a portinhola permanece removível.
+A v6 divide a base e a tampa em quatro seções cada. **As emendas entre quadrantes montam por encaixe deslizante**, sem as chapas e as 40 fixações metálicas da v5. A portinhola, a tampa principal e as réguas laterais conservam suas fixações removíveis e independentes. Os cortes da tampa passam fora da portinhola e da grelha do cooler.
+
+## Como a junta funciona
+
+![Chave e trilhos pelo lado inferior da emenda](../previas/junta-deslizante.png)
+
+Cada chave tem duas nervuras trapezoidais de **cauda de andorinha**, uma de cada lado da emenda. A boca mais larga permite encaixar as nervuras com as peças pousadas. Ao deslizar até o fim, os flancos do trilho capturam as cabeças e resistem à separação lateral e à abertura entre os quadrantes. O batente limita o avanço. O atrito entre chave e trilho retém a chave no sentido de retirada. Use as variantes de ajuste e teste se ela fica no lugar antes da montagem final. A chave pode ser trocada separadamente se desgastar.
+
+Há **duas chaves por trecho de emenda**, oito na base e oito na tampa. O piso ganhou **1,5 mm pelo lado de fora**, somando 4 mm na região plana, para receber os trilhos com material acima deles. Os trilhos têm profundidade nominal de 1,88 mm. As chaves projetam cerca de 2 mm do piso ou da face inferior da tampa. A posição nominal dos componentes e das portas segue a v5.
 
 ## Lista de impressão
 
@@ -8,23 +16,23 @@ A v5 divide a base e a tampa em quatro seções cada. Os cortes da tampa passam 
 |---|---:|
 | `base-esquerda-frente.stl`, `base-esquerda-tras.stl`, `base-direita-frente.stl`, `base-direita-tras.stl` | Uma de cada |
 | `tampa-esquerda-frente.stl`, `tampa-esquerda-tras.stl`, `tampa-direita-frente.stl`, `tampa-direita-tras.stl` | Uma de cada |
-| `chapa-uniao.stl` | Dez, cinco sob a base e cinco sob a tampa |
+| `chave-firme.stl`, `chave-nominal.stl`, `chave-livre.stl` | Uma de cada para teste. Depois, 16 chaves do ajuste escolhido |
 | `lateral-hdmi.stl`, `lateral-energia.stl`, `portinhola.stl` | Uma de cada |
-| `amostra-junta-esquerda.stl`, `amostra-junta-direita.stl` | Uma de cada para testar a união |
-| `amostra-inserto.stl` | Uma para os insertos das fixações da v4 |
+| `amostra-junta-esquerda.stl`, `amostra-junta-direita.stl` | Uma de cada para testar o encaixe |
+| `amostra-inserto.stl` | Uma para testar os insertos das fixações removíveis |
 
-Os arquivos `base.stl` e `tampa.stl` são as peças inteiras da v4. A maior largura entre as seções da v5 é de aproximadamente 202,5 mm. A lateral de 209 mm deixa 5,5 mm em cada ponta em uma mesa de 220 mm com a peça centrada. Confirme a área realmente liberada pelo fatiador e a borda de adesão. Distribua as peças em quantas placas forem necessárias.
+A chave mede **20 × 24 × 3,65 mm**. As folgas CAD em cada flanco da nervura são **0,12 mm (firme), 0,24 mm (nominal) e 0,36 mm (livre)** em X local do trilho. Elas servem de ponto de partida e dependem da primeira camada e da calibração. A abertura nominal entre quadrantes é **0,25 mm**. [Prusa, folgas e orientação para FDM](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135)
 
-## União das peças
+Os arquivos `base.stl` e `tampa.stl` são opções monolíticas para mesas maiores. A maior largura entre as seções da case é de aproximadamente 202,5 mm. A régua de 209 mm deixa 5,5 mm em cada ponta se estiver centrada numa mesa de 220 mm. Confirme as margens da impressora e do fatiador.
 
-1. Imprima as duas metades da amostra de junta e uma chapa de união. Prove os dois pinos de alinhamento e as quatro porcas nas cavidades hexagonais. A folga nominal da emenda é de 0,25 mm. Ajuste às tolerâncias da impressora antes de cortar todas as chapas.
-2. Para as uniões, separe **40 parafusos M3 × 0,5 de cabeça escareada a 90° e 40 porcas sextavadas M3**, quatro de cada por chapa. M3 × 6 mm é o comprimento inicial para testar. Verifique se a cabeça fica nivelada e se a ponta deixa folga sob a base. Use porcas de altura próxima a 2,4 mm, com 5,5 mm entre faces. As cavidades das porcas têm cerca de 5,8 mm entre faces e 2,65 mm de profundidade.
-3. Coloque as porcas nas chapas e encaixe os pinos nos furos correspondentes. Monte sobre superfície plana, com todas as peças pousadas, e aperte aos poucos. As chapas ficam sob as superfícies, e os parafusos entram pelo lado de cima. A chapa central prende as quatro seções. Confira a planicidade e retire qualquer rebarba nos furos antes de instalar a eletrônica.
-4. As chapas da base descem 3,5 mm abaixo do fundo. Use **quatro pés adesivos com pelo menos 5 mm de espessura**. O rebaixo tira 0,8 mm da altura disponível. Depois de colar, confira que os pés conservam folga sob as chapas quando a case está carregada.
-5. A ferragem da tampa removível, da portinhola e das duas laterais continua separada. Siga a [lista de materiais](lista-de-materiais.md) para essas dez fixações M3 com insertos. A janela e a grade são peças contínuas, com as emendas passando fora dessas áreas.
+## Montagem e manutenção
 
-## Encaixe físico
+1. Imprima os dois corpos de prova e as três chaves com o mesmo PETG, perfil e orientação do trabalho final. Apoie a face larga das chaves na mesa. Confira no fatiador se o teto do trilho precisa de suporte ou pode ser impresso como ponte. Limpe rebarbas na entrada antes de testar.
+2. Junte as duas peças sobre uma superfície plana. Alinhe os dois trilhos, introduza a chave pela entrada larga e deslize na direção do trecho estreito até o batente. Escolha uma chave que deslize com pressão do dedo e não volte sozinha quando você inclinar e manusear a amostra. Se todas entrarem frouxas ou travarem, ajuste `folgas_chave` em [cotas.json](../cad/cotas.json).
+3. Monte separadamente a base e a tampa, sempre pela face onde os trilhos ficam expostos. Na base, coloque os trilhos para cima temporariamente e depois vire o conjunto para a posição de serviço. Na tampa, vire a peça com a face externa para baixo e deslize as chaves antes de fechar a case. O furo na ponta da chave dá pega para puxá-la de volta à entrada.
+4. Confira se os quatro pés adesivos mantêm a base apoiada sem que as chaves toquem na mesa. Com um pé de 5 mm, o rebaixo de 0,8 mm deixa aproximadamente 4,2 mm abaixo do piso antes da compressão. Inspecione o encaixe após vários ciclos de montagem e depois de um teste térmico acompanhado. Não carregue a primeira montagem pela tampa ou pelas laterais.
+5. Para revisar RAM ou SSD, abra só a portinhola. Para retirar a eletrônica, solte a tampa e as réguas de portas nos seus próprios pontos de fixação. Para trocar um quadrante, trabalhe com a case vazia e retire as chaves dos trechos que o prendem.
 
-Valide no fatiador o apoio dos rebaixos, travessas e ressaltos da tampa. Monte a seco e confira se as cabeças escareadas ficam niveladas com o piso ao redor da bateria e da placa. Os apoios das placas e o ângulo de retirada do SSD ainda dependem das medidas do aparelho. O [relatório dimensional](../reports/Medidas%20do%20Vision%20R15.md) indica o possível bloqueio do parafuso do SSD na portinhola atual. A confirmação do SATA interno depende de teste no R15.
+As chaves ainda precisam de teste físico de força e retenção, especialmente com a case aquecida. A posição dos apoios da bateria e das placas, a altura das portas e o acesso ao parafuso do SSD continuam provisórios. Confira o [relatório dimensional](../reports/Medidas%20do%20Vision%20R15.md) e a [lista de materiais](lista-de-materiais.md).
 
-[Abrir vista montada](../modelos/montada.glb) · [Abrir vista explodida](../modelos/manutencao.glb)
+[Montada](../modelos/montada.glb) · [Explodida](../modelos/manutencao.glb) · [Detalhe da junta](../modelos/junta-deslizante.glb)
