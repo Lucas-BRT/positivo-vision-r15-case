@@ -5,14 +5,15 @@ import {resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const directory = fileURLToPath(new URL('.', import.meta.url));
-// Variante a visualizar: node visualizador/servidor.mjs [r15-case|r15-case-slim]
+// Variante a visualizar: node visualizador/servidor.mjs [r15-case|r15-case-slim|placa]
+// A pasta placa tem um único modelo (placa.glb), servido nas duas rotas.
 const variant = process.argv[2] || process.env.VARIANTE || 'r15-case';
 const routes = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/estilo.css', ['estilo.css', 'text/css']],
   ['/visualizador.js', ['visualizador.js', 'text/javascript']],
-  ['/modelos/montada.glb', ['../' + variant + '/modelos/montada.glb', 'model/gltf-binary']],
-  ['/modelos/manutencao.glb', ['../' + variant + '/modelos/manutencao.glb', 'model/gltf-binary']],
+  ['/modelos/montada.glb', ['../' + variant + '/modelos/' + (variant === 'placa' ? 'placa' : 'montada') + '.glb', 'model/gltf-binary']],
+  ['/modelos/manutencao.glb', ['../' + variant + '/modelos/' + (variant === 'placa' ? 'placa' : 'manutencao') + '.glb', 'model/gltf-binary']],
 ]);
 const library = resolve(directory, 'node_modules/three');
 
