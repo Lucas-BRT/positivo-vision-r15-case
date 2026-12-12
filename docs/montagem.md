@@ -15,6 +15,8 @@ As duas laterais saem para fora. A instalação das placas é feita com elas ret
 
 ## Ferragens
 
+Veja a [lista de materiais](lista-de-materiais.md) para as quantidades de compra e as medidas pendentes. O [guia de energia](energia-e-termica.md) cobre a fonte e o teste térmico.
+
 | Ponto | Ferragem de partida | Conferir |
 |---|---|---|
 | Tampa principal | 4 M3 × 0,5 de cabeça baixa e 4 insertos térmicos M3 | Comprimento útil após o rebaixo, cabeça e profundidade dos furos cegos |

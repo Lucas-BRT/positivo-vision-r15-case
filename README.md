@@ -7,6 +7,8 @@ Protótipo v4 para reaproveitar o Vision R15 (N15EPE) como servidor sem tela ou 
 - [Modelo montado](modelos/montada.glb) e [vista explodida](modelos/manutencao.glb) para abrir no F3D.
 - [STLs](modelos/) das cinco peças e da amostra de inserto.
 - [Montagem, ferragens e sequência de testes](docs/montagem.md).
+- [Lista de materiais, quantidades e medidas](docs/lista-de-materiais.md).
+- [Fonte, diagnóstico de desligamento e teste térmico](docs/energia-e-termica.md).
 - [Cotas ajustáveis](cad/cotas.json) e [gabarito de apoios em escala 1:1](docs/gabarito-apoios-1-1.svg).
 - [Referência da v2](referencia-v2/r15-v2.md) com a origem das dimensões.
 

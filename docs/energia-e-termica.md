@@ -1,0 +1,23 @@
+# Alimentação e teste térmico do servidor
+
+## Identificar a variante e o carregador
+
+A ficha Positivo do **Vision R15 R716512AI-15** documenta **Ryzen 7 5700U**, fonte **100–240 V CA / 19 V CC / 3,42 A / 65 W** e bateria de **55 Wh**. O nome Ryzen 7 série 5000 sozinho não identifica a unidade. Confira a etiqueta de SKU e, no Linux, o campo do modelo em `lscpu`. O limite de junção de **105 °C** da AMD é para o **5700U**. Use a ficha da CPU efetivamente instalada. Esse limite do silício não é um alvo para a temperatura da CPU em serviço contínuo, da bateria ou do plástico. [Ficha Positivo R716512AI-15](https://www.ourilandiadonorte.pa.leg.br/transparencia-legislativo/receitas-despesas/licitacoes/lic_2025/proc_005_ti/prostas_readequadas/douglas-roberto/ft-3002885-ntb-positivo-vision-r15-r716512ai-15-v2-5.pdf/%40%40download/file/FT%203002885%20-%20NTB%20POSITIVO%20VISION%20R15%20R716512AI-15%20v2%205.pdf#page=2) · [Especificações AMD do Ryzen 7 5700U](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700u.html)
+
+## O que comprar
+
+- **Primeiro teste:** fonte original de reposição Positivo ou unidade conhecida em bom estado, com P/N confirmado para o SKU. Use a entrada DC de fábrica. O manual identifica USB-C como porta USB 3.2 e identifica a entrada DC separadamente. [Manual Positivo N15EPE](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v3.pdf#page=5)
+- **Opção de maior folga:** fonte regulada de **19 V / 4,74 A / 90 W**, somente com compatibilidade confirmada de tensão e tolerância, polaridade, dimensões do plugue, comprimento de inserção e eventual pino de identificação. A corrente nominal maior é capacidade disponível. Os conectores e a placa continuam limitados pelo projeto original. Verifique proteções e a curva de redução de potência com a temperatura. Se comprar com cabo CA removível, escolha o cabo apropriado à entrada e aterramento da fonte.
+- **Exemplo de ficha para comparar:** Mean Well GST90A19-P1M é 19 V / 4,74 A, mas seu conector é **Ø5,5 externo × Ø2,5 interno × 11 mm, centro positivo**. As dimensões e a polaridade desta unidade Positivo seguem pendentes. O exemplo **ainda não é uma indicação de compra**. Não encaixe plugues pela aparência, inverta polaridade nem modifique o cabo da fonte durante o teste. [Ficha técnica Mean Well GST90A](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF)
+
+## Investigar o desligamento antes de operar continuamente
+
+O aquecimento seguido de desligamento justifica substituir temporariamente a fonte suspeita por uma compatível em bom estado. A causa também pode estar no cabo, no jack DC ou no aquecimento interno. Se a fonte apresentar cheiro, deformação, cabo danificado ou continuar cortando energia, retire-a de uso. Mantenha a fonte fora da case, numa superfície rígida e ventilada, longe da saída quente do cooler. [Diagnóstico de fontes de notebook](https://www.dell.com/support/contents/en-aw/article/product-support/self-support-knowledgebase/battery-and-power/ac-adapter)
+
+1. Faça um teste acompanhado com a fonte compatível conhecida, primeiro em repouso. Observe o LED de carga e se o sistema indica energia CA.
+2. Compare a mesma carga de servidor com a bateria já carregada e depois enquanto carrega. Registre temperatura do ar na admissão, alimentação CA, consumo na tomada e temperaturas disponíveis de CPU e SSD. Consumo na tomada inclui perdas da fonte e não equivale à potência DC entregue.
+3. Se houver corte, registre se a indicação de CA ou LED desapareceu e se a máquina continuou na bateria. Se o desligamento ocorrer com alimentação CA estável, avalie ventilação, cooler e logs de temperatura antes de atribuir a falha à potência da fonte. A bateria pode mascarar uma queda de CA até descarregar.
+4. Compare a case aberta e fechada sob a mesma carga. Verifique o duto do radiador e o espaço ao redor da entrada e da saída de ar. Se o firmware expuser limite de carga, confira a opção antes de deixar a bateria continuamente conectada em ambiente quente.
+5. Valide desligamento limpo quando a bateria baixar e a estratégia de retomada quando a energia voltar. Faça a primeira validação com supervisão no local.
+
+A Positivo orienta usar o notebook com **temperatura ambiente entre 5 e 35 °C**, com as aberturas livres. Meça a temperatura do ar junto à admissão na hora mais quente. Se passar de 35 °C, procure um local mais fresco antes de operar continuamente. Os 6 mm extras da v4 aumentam a folga. O teste térmico confirma se a admissão e a exaustão continuam funcionando no gabinete novo. [Manual Positivo, local de uso](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v4.pdf#page=11)
