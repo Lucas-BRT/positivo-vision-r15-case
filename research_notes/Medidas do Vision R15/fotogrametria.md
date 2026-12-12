@@ -29,7 +29,7 @@ A distribuição dos conectores e da ventilação é razoável em XY. A portinho
 
 ### Cited Findings
 
-- Valores a comparar e fonte editável: [cotas.json](../../cad/cotas.json), [gerador](../../cad/gerar.py) e [referência geométrica v2](../../referencia-v2/r15-v2-interno.forma).
+- Valores a comparar e fonte editável: [cotas.json](../../r15-case/cad/cotas.json), [gerador](../../r15-case/cad/gerar.py) e [referência geométrica v2](../../referencia-v2/r15-v2-interno.forma).
 - O manual N15EPE do fabricante identifica as conexões esquerda/direita e a posição do botão na face do teclado. As opções e a numeração são de Vision R15. A conferência do centro Z e do espaço para o corpo de cada plugue depende da unidade. [Manual Positivo, vistas laterais](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v4.pdf#page=4)
 
 ### Inferences

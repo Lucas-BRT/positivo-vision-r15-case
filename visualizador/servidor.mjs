@@ -5,12 +5,14 @@ import {resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const directory = fileURLToPath(new URL('.', import.meta.url));
+// Variante a visualizar: node visualizador/servidor.mjs [r15-case|r15-case-slim]
+const variant = process.argv[2] || process.env.VARIANTE || 'r15-case';
 const routes = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/estilo.css', ['estilo.css', 'text/css']],
   ['/visualizador.js', ['visualizador.js', 'text/javascript']],
-  ['/modelos/montada.glb', ['../modelos/montada.glb', 'model/gltf-binary']],
-  ['/modelos/manutencao.glb', ['../modelos/manutencao.glb', 'model/gltf-binary']],
+  ['/modelos/montada.glb', ['../' + variant + '/modelos/montada.glb', 'model/gltf-binary']],
+  ['/modelos/manutencao.glb', ['../' + variant + '/modelos/manutencao.glb', 'model/gltf-binary']],
 ]);
 const library = resolve(directory, 'node_modules/three');
 
@@ -62,5 +64,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(Number(process.env.PORT || 38767), '127.0.0.1', () => {
-  console.log(`Prévia do Vision R15 em http://127.0.0.1:${server.address().port}/`);
+  console.log(`Prévia do Vision R15 () em http://127.0.0.1:${server.address().port}/`);
 });

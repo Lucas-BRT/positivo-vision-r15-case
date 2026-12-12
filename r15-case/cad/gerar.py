@@ -33,7 +33,7 @@ def write(name, *parts):
     (CAD / f"{name}.forma").write_text(HEADER + "".join(parts))
 
 
-baseline = (ROOT / "referencia-v2/r15-v2-interno.forma").read_text()
+baseline = (ROOT.parent / "referencia-v2/r15-v2-interno.forma").read_text()
 base_original, reference_parts = baseline.split("\nbateria = ", 1)
 base_original = base_original.removeprefix(HEADER)
 left_cuts = [
