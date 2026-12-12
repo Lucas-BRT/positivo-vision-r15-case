@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 forma="${FORMA:-"$HOME/Downloads/sculta-v0.4.6/forma"}"
 
 if ! command -v ffmpeg >/dev/null; then
-    printf '%s\n' 'Instale o FFmpeg para gerar os GIFs do README junto com os modelos.' >&2
+    printf '%s\n' 'Install FFmpeg to generate the animated previews.' >&2
     exit 1
 fi
 

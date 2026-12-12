@@ -1,18 +1,19 @@
 {
   "a-padrao": {},
   "b-baixa": {
-    "altura_extra": 2
+    "height_offset": -2.5
   },
   "c-ventilada": {
-    "ventilacao": {
-      "raio": 36,
-      "dissipador_x": [
+    "height_offset": -1,
+    "ventilation": {
+      "radius": 36,
+      "heatsink_slot_x": [
         17.15,
         22.15,
         27.15
       ],
-      "dissipador_y": 38,
-      "dissipador_comp": 56
+      "heatsink_slot_y": 38,
+      "heatsink_slot_length": 56
     }
   }
 }

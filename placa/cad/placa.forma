@@ -1,5 +1,5 @@
 units("mm")
-# Placa-mae Vision R15 (N15EPE), medidas estimadas por foto. Ver cad/componentes.json
+# Vision R15 motherboard (N15EPE), estimated from photos. See cad/componentes.json
 placa = box(229.00,83.00,1.00) | move(114.50,41.50,-0.50) | color(0.09,0.32,0.29)
 hdmi = box(13.00,15.00,5.90) | move(0.20,70.00,2.95) | color(0.72,0.74,0.76)
 usb_a_1 = box(13.00,13.20,5.80) | move(0.20,48.80,2.90) | color(0.72,0.74,0.76)

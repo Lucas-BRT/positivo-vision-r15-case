@@ -1,8 +1,7 @@
-"""Gera as fontes Sculta de uma variante da case sem bateria (v3).
+"""Generate a Slim v3 variant from cad/cotas.json and cad/variantes.json.
 
-Uso: python3 cad/gerar.py <variante>. Lê cad/cotas.json e aplica por cima as diferenças de
-cad/variantes.json. A eletrônica vem do modelo da placa (../placa/cad/componentes.json),
-com placa, flats e conectores separados por tipo. Saída em <variante>/cad e <variante>/modelos.
+The electronics use the photo-derived motherboard model in ../placa/cad/componentes.json.
+Run as python3 cad/gerar.py <variant>.
 """
 import json
 import re
@@ -29,6 +28,7 @@ def merge(base, over):
 CONFIG = json.loads((ROOT / "cad" / "cotas.json").read_text())
 CONFIG = merge(CONFIG, json.loads((ROOT / "cad" / "variantes.json").read_text())[VARIANT])
 BOARD = json.loads((ROOT.parent / "placa/cad/componentes.json").read_text())
+FIT_FILE_IDS = {"tight": "firme", "loose": "livre"}
 HEADER = 'units("mm")\n'
 
 
@@ -56,10 +56,10 @@ def write(name, *parts):
     (CAD / f"{name}.forma").write_text(HEADER + "".join(parts))
 
 
-# A geometria dos recortes de porta e das peças eletrônicas vem da referência v2.
+# The geometry of port cutouts and electronic parts comes from reference v2.
 baseline = (ROOT.parent / "referencia-v2/r15-v2-interno.forma").read_text()
 base_original, reference_parts = baseline.split("\nbateria = ", 1)
-reference_parts = reference_parts.split("\n", 1)[1]  # descarta o volume da bateria
+reference_parts = reference_parts.split("\n", 1)[1]  # discard the battery reference volume
 base_original = base_original.removeprefix(HEADER)
 left_cuts = [
     line for line in base_original.splitlines() if "| cut(" in line and "move(-175," in line
@@ -69,7 +69,7 @@ right_cuts = [
 ]
 assert len(left_cuts) == 5 and len(right_cuts) == 22
 
-# Recortes da lateral das portas recentrados nos conectores medidos em placa/ (centro Y e altura Z).
+# Center side cutouts on the measured connector positions in Y and Z.
 PORT_Y = {"72": 70.5, "50": 49.3, "28": 28.8, "10.5": 11.3}
 left_cuts = [
     re.sub(r"move\(-175,([\d.]+),11\.5\)",
@@ -77,14 +77,14 @@ left_cuts = [
     for line in left_cuts
 ]
 
-# Eletrônica: placa real em coordenadas da case. X = X da placa - 166, Y = largura - Y da foto + 0,5.
+# Map the motherboard into case coordinates with X = board X − 166 and Y = board width − photo Y + 0.5.
 OX, OY, OZ = -166.0, 0.5, 7.4
-BOARD_W = BOARD["placa"]["y"][1]
+BOARD_W = BOARD["motherboard"]["y"][1]
 TYPE_COLORS = {
-    "placa": "0.09,0.32,0.29", "flat": "0.95,0.55,0.12", "conector_porta": "0.72,0.74,0.76",
-    "conector_interno": "0.9,0.9,0.85", "modulo_slot": "0.25,0.45,0.75", "memoria": "0.1,0.5,0.2",
-    "dissipador": "0.55,0.33,0.2", "cooler": "0.17,0.17,0.19", "componente": "0.12,0.12,0.14",
-    "fixacao": "0.85,0.78,0.3", "modulo_externo": "0.1,0.4,0.35",
+    "motherboard": "0.09,0.32,0.29", "flat": "0.95,0.55,0.12", "external_port": "0.72,0.74,0.76",
+    "internal_connector": "0.9,0.9,0.85", "slot_module": "0.25,0.45,0.75", "memory": "0.1,0.5,0.2",
+    "heatsink": "0.55,0.33,0.2", "blower": "0.17,0.17,0.19", "component": "0.12,0.12,0.14",
+    "mounting_hardware": "0.85,0.78,0.3", "daughterboard": "0.1,0.4,0.35",
 }
 
 
@@ -94,42 +94,42 @@ def board_part(name, x, y, z, kind):
             f"| move({cx:.2f},{cy:.2f},{cz:.2f}) | color({TYPE_COLORS[kind]})")
 
 
-electronics = [board_part("placa", BOARD["placa"]["x"], BOARD["placa"]["y"], BOARD["placa"]["z"], "placa")]
-electronics += [board_part(c["nome"], c["x"], c["y"], c["z"], c["tipo"]) for c in BOARD["pecas"]]
-for c in BOARD["cilindros"]:
+electronics = [board_part("placa", BOARD["motherboard"]["x"], BOARD["motherboard"]["y"], BOARD["motherboard"]["z"], "motherboard")]
+electronics += [board_part(c["name"], c["x"], c["y"], c["z"], c["type"]) for c in BOARD["parts"]]
+for c in BOARD["cylinders"]:
     electronics.append(
-        f"pcb_{c['nome']} = cyl({c['r']},{c['z'][1] - c['z'][0]:.2f},axis=z) "
+        f"pcb_{c['name']} = cyl({c['r']},{c['z'][1] - c['z'][0]:.2f},axis=z) "
         f"| move({c['x'] + OX:.2f},{BOARD_W - c['y'] + OY:.2f},{(c['z'][0] + c['z'][1]) / 2 + OZ:.2f}) "
-        f"| color({TYPE_COLORS[c['tipo']]})")
-# A placa auxiliar, as portas do lado direito, antenas e alto-falantes continuam da referência v2.
+        f"| color({TYPE_COLORS[c['type']]})")
+# Reuse the auxiliary board, right-side ports, antennas, and speakers from the v2 reference.
 electronics += [line for line in reference_parts.splitlines()
                 if re.match(r"(auxiliar|porta_[4-7]|antena_|som_)", line)]
 reference_parts = "\n".join(electronics) + "\n"
 
-insert = CONFIG["inserto_m3"]
-tampa = CONFIG["tampa"]
-button = tampa["botao"]
-extra = CONFIG["altura_extra"]
-division = CONFIG["divisao"]
-reinforcement = division["reforco_fundo"]
-feet = CONFIG["pes"]
-outline = CONFIG["contorno"]
-sides = CONFIG["laterais"]
+insert = CONFIG["m3_insert"]
+lid_config = CONFIG["lid"]
+button = lid_config["power_button"]
+extra = CONFIG["height_offset"]
+division = CONFIG["split"]
+reinforcement = division["floor_reinforcement"]
+feet = CONFIG["feet"]
+outline = CONFIG["outline"]
+sides = CONFIG["side_panels"]
 wall_height = 22 + extra
 half_x = outline["x"]  # 176
-y_back = outline["y_tras"]
-y_front = outline["corpo_y_frente"]
-lobe_x = outline["lobo_x_esq"]
-lobe_front = outline["lobo_y_frente"]
+y_back = outline["rear_y"]
+y_front = outline["body_front_y"]
+lobe_x = outline["lobe_left_x"]
+lobe_front = outline["lobe_front_y"]
 LOBE_OVERLAP = 14
 wall = 2.5
 
-# Corpo e lobo (aba da placa auxiliar) como dois prismas arredondados unidos.
+# The main body and auxiliary-board lobe are two joined rounded prisms.
 body_depth = y_back - y_front
 body_cy = (y_back + y_front) / 2
 body_w = 2 * half_x
 lobe_w = half_x - lobe_x
-lobe_back = y_front + LOBE_OVERLAP  # o lobo entra no corpo para a união ficar sólida
+lobe_back = y_front + LOBE_OVERLAP  # overlap the main body for a solid union
 lobe_depth = lobe_back - lobe_front
 lobe_cx = (half_x + lobe_x) / 2
 lobe_cy = (lobe_front + lobe_back) / 2
@@ -148,33 +148,33 @@ _int_c = box({body_w - 2 * wall},{body_depth - 2 * wall},{int_height}) | bevel(v
 _int_l = box({lobe_w - 2 * wall},{inner_lobe_depth},{int_height}) | bevel(vertical,3,6) | move({lobe_cx},{inner_lobe_cy},{int_zc})
 _int = _int_c | add(_int_l)
 base = _ext | cut(_int)"""
-for x, y in feet["pontos"]:
-    depth = feet["profundidade"]
+for x, y in feet["points"]:
+    depth = feet["depth"]
     base = cut(base, cylinder(x, y, -reinforcement + (depth - 1) / 2,
-                              feet["diametro_rebaixo"], depth + 1))
+                              feet["recess_diameter"], depth + 1))
 
-side_cfg = {-1: sides["esquerda"], 1: sides["direita"]}
+side_cfg = {-1: sides["left"], 1: sides["right"]}
 for sign in (-1, 1):
     cfg = side_cfg[sign]
-    cut_len = cfg["corte_y1"] - cfg["corte_y0"]
-    cut_cy = (cfg["corte_y1"] + cfg["corte_y0"]) / 2
+    cut_len = cfg["opening_y1"] - cfg["opening_y0"]
+    cut_cy = (cfg["opening_y1"] + cfg["opening_y0"]) / 2
     base = cut(base, box(sign * 175, cut_cy, 17 + extra / 2, 15, cut_len, 26 + extra))
-    for y in cfg["parafusos_y"]:
+    for y in cfg["screw_y"]:
         base = add(base, box(sign * 173.5, y, 9, 4, 8, 13))
-        base = cut(base, cylinder(sign * 174.5, y, 11.5, insert["furo"], 5.2, "x"))
-for x, y in tampa["postes"]:
+        base = cut(base, cylinder(sign * 174.5, y, 11.5, insert["hole_diameter"], 5.2, "x"))
+for x, y in lid_config["standoffs"]:
     base = add(base, cylinder(x, y, 11.8 + extra / 2, 10.4, 20.4 + extra))
-    base = cut(base, cylinder(x, y, 21 + extra, insert["furo"], 8.0))
+    base = cut(base, cylinder(x, y, 21 + extra, insert["hole_diameter"], 8.0))
 
-# Apoios perfurados a partir de uma única face. As cotas vêm da foto e são ajustáveis.
-for group in CONFIG["pontos_de_apoio"].values():
-    for x, y, top, diameter in group["pontos"]:
+# Perforated supports from a single face. Dimensions come from the photo and are adjustable.
+for group in CONFIG["mounts"].values():
+    for x, y, top, diameter in group["points"]:
         height = top - 2.1
         base = add(base, cylinder(x, y, 2.1 + height / 2, diameter, height))
-        pilot_depth = min(top - 2.8, group["profundidade_piloto"])
+        pilot_depth = min(top - 2.8, group["pilot_depth"])
         base = cut(base, cylinder(x, y, top + 0.5 - pilot_depth / 2,
-                                 group["diametro_piloto"], pilot_depth + 1))
-for x, y, width, depth, height in CONFIG["guias"]:
+                                 group["pilot_diameter"], pilot_depth + 1))
+for x, y, width, depth, height in CONFIG["guides"]:
     base = add(base, box(x, y, 2.2 + height / 2, width, depth, height))
 base = finish(base, "0.18,0.24,0.31")
 
@@ -189,32 +189,32 @@ for sign, name, port_cuts in (
     panel = (f"lateral = box(3,{length},{18 + extra}) | bevel(vertical,1.3,3) "
              f"| move({sign * 177.75},{center},{13 + extra / 2})")
     panel += "\n" + "\n".join(port_cuts)
-    for y in cfg["parafusos_y"]:
+    for y in cfg["screw_y"]:
         panel = cut(panel, cylinder(sign * 177.75, y, 11.5, 3.4, 8, "x"))
     panel = finish(panel, "0.27,0.34,0.41")
     emitted = f"P_{'hdmi' if sign < 0 else 'energia'}"
     panels.append(panel.replace("lateral =", f"{emitted} =", 1))
-    # Achata a face traseira na mesa. Os recortes de porta ficam verticais em uso.
+    # Lay the rear face on the print bed. The port cutouts are vertical in use.
     print_panel = panel.rstrip() + " | rot(0,90,0) | align(z,min,0)\n"
     write(name, print_panel)
 
 
 def power_button(part, bx, by):
-    """Furo, moldura e saída do flat do botão de energia na face inferior da tampa."""
-    frame_w, frame_d, frame_h = button["moldura"]
-    cavity_w, cavity_d = button["cavidade"]
-    bottom = 22 - frame_h - 0.5  # abre a cavidade por baixo
-    top = 22.6  # rebaixo de 0,6 mm na tampa, que mantém 2,4 mm ao redor do furo
+    """Cut the button opening, frame, and ribbon exit on the underside of the lid."""
+    frame_w, frame_d, frame_h = button["frame"]
+    cavity_w, cavity_d = button["cavity"]
+    bottom = 22 - frame_h - 0.5  # open the cavity on the underside
+    top = 22.6  # recess 0.6 mm into the lid, leaving 2.4 mm around the hole
     part = add(part, box(bx, by, 22 - frame_h / 2, frame_w, frame_d, frame_h))
     part = cut(part, box(bx, by, (bottom + top) / 2, cavity_w, cavity_d, top - bottom))
-    # O flat sai pela parede voltada para a placa (lado -Y), sem tocar na face da tampa.
+    # Route the ribbon through the wall toward the motherboard, along negative Y.
     slot_top = 21.2
     part = cut(part, box(bx, by - frame_d / 2 + 1, (bottom + slot_top) / 2,
-                         button["saida_flat"], 6, slot_top - bottom))
-    return cut(part, cylinder(bx, by, 23.5, button["furo"], 10))
+                         button["ribbon_exit"], 6, slot_top - bottom))
+    return cut(part, cylinder(bx, by, 23.5, button["hole_diameter"], 10))
 
 
-# Tampa em L: corpo + lobo, 0,4 mm menor que a base em cada lado.
+# The L-shaped lid follows the body and lobe with 0.4 mm clearance per side.
 lid_w = body_w - 0.8
 lid_body_depth = body_depth - 0.8
 lid_lobe_w = lobe_w - 0.8
@@ -224,27 +224,27 @@ lid_lobe_cy = (lid_lobe_front + lobe_back) / 2
 cover = f"""_tc = box({lid_w},{lid_body_depth},3) | bevel(vertical,9,8) | bevel(top_rim,1.2,3) | move(0,{body_cy},23.5)
 _tl = box({lid_lobe_w},{lid_lobe_depth},3) | bevel(vertical,4,6) | bevel(top_rim,1.2,3) | move({lobe_cx},{lid_lobe_cy},23.5)
 tampa = _tc | add(_tl)"""
-hx, hy, hw, hd = tampa["janela"]
+hx, hy, hw, hd = lid_config["access_opening"]
 cover = cut(cover, box(hx, hy, 23.5, hw, hd, 7))
-# Respiro sobre o blower e grelhas de áudio, que ficam fora da janela de manutenção.
-vent = CONFIG["ventilacao"]
-radius = vent["raio"]
+# Vent above the blower and audio grids, which are outside the access opening.
+vent = CONFIG["ventilation"]
+radius = vent["radius"]
 for i in range(-int(radius // 4.1), int(radius // 4.1) + 1):
     half = round(sqrt(radius ** 2 - (i * 4.1) ** 2), 2)
     for sign in (-1, 1):
         y = vent["y"] + sign * (half + 1.2) / 2
         cover = cut(cover, box(round(vent["x"] + i * 4.1, 2), y, 23.5, 2.75, half - 1.2, 8))
-# Fendas sobre a placa do dissipador, só onde não há trilhos da emenda.
-for sx in vent.get("dissipador_x", []):
-    cover = cut(cover, box(sx, vent["dissipador_y"], 23.5, 2.75, vent["dissipador_comp"], 8))
+# Keep the heatsink slots clear of the joint rails.
+for sx in vent.get("heatsink_slot_x", []):
+    cover = cut(cover, box(sx, vent["heatsink_slot_y"], 23.5, 2.75, vent["heatsink_slot_length"], 8))
 for x in (-83, 83):
     for i in range(3):
         cover = cut(cover, box(x, 96 + i * 3.4, 23.5, 54, 1.7, 8))
-for x, y in tampa["postes"]:
+for x, y in lid_config["standoffs"]:
     cover = cut(cover, cylinder(x, y, 23.5, 3.4, 8))
     cover = cut(cover, cylinder(x, y, 25.1, 6.5, 2.3))
 cover = power_button(cover, button["x"], button["y"])
-# Ressaltos segmentados que centram a tampa dentro das paredes.
+# Segmented ridges center the lid inside the walls.
 inner_front = y_front + wall
 ridges = (
     (0, y_back - 3.3, 120, 1.1),  # traseiro, como em r15-case
@@ -259,9 +259,9 @@ hatch = f"portinhola = {box(hx, hy, 23.5, hw - .7, hd - .7, 3)}"
 for y in (hy - hd / 2 + 2, hy + hd / 2 - 2):
     cover = add(cover, box(hx, y, 21.5, hw + 3, 7, 1.6))
     hatch = cut(hatch, box(hx, y, 21.2, hw, 7.7, 2.3))
-for x, y in tampa["parafusos_portinhola"]:
+for x, y in lid_config["hatch_screws"]:
     cover = add(cover, cylinder(x, y, 20, 10, 4))
-    cover = cut(cover, cylinder(x, y, 21.2, insert["furo"], 3.8))
+    cover = cut(cover, cylinder(x, y, 21.2, insert["hole_diameter"], 3.8))
     hatch = cut(hatch, cylinder(x, y, 23.5, 3.4, 8))
     hatch = cut(hatch, cylinder(x, y, 25.1, 6.5, 2.3))
 hatch = cut(hatch, cylinder(hx + hw / 2 + 0.5, hy, 23.5, 13, 8))
@@ -273,7 +273,7 @@ write("base", base.rstrip() + " | align(z,min,0)\n")
 write("tampa", cover.rstrip() + " | align(z,min,0)\n")
 write("portinhola", hatch.rstrip() + " | align(z,min,0)\n")
 
-# Uma única emenda reta em X = divisao.x. As chaves ficam escalonadas ao longo dela.
+# Place staggered keys along the straight seam at split.x.
 track_offsets = (-5.75, 5.75)
 
 
@@ -283,7 +283,7 @@ def prism_xz(x_center, outline_points, start, end):
 
 
 def key_source(name, allowance):
-    # O contorno alarga sob as nervuras e afunila perto da pega e da ponta.
+    # Widen the key under the rails and taper it toward the grip and tip.
     key_outline = [(-4.3, -15), (4.3, -15), (9.7, -7.7), (9.7, 6),
                    (6.8, 9), (-6.8, 9), (-9.7, 6), (-9.7, -7.7)]
     key = f"{name} = extrude2d({key_outline},-2,0)"
@@ -298,7 +298,7 @@ def key_source(name, allowance):
 
 
 def tracks():
-    return [(division["x"], y, 0) for y in division["unioes_y"]]
+    return [(division["x"], y, 0) for y in division["joint_y"]]
 
 
 def place(feature, x, y, z, angle):
@@ -317,7 +317,7 @@ def add_tracks(part, track_list, z):
 
 
 def add_lid_gussets(part, track_list, depth):
-    # Dois reforços triangulares nos flancos. A região de entrada continua aberta.
+    # Two triangular reinforcements on the flanks.
     for x, y, angle in track_list:
         for sign in (-1, 1):
             root_profile = [(round(sign * a, 3), h)
@@ -330,7 +330,7 @@ def add_lid_gussets(part, track_list, depth):
 
 
 def halves(surface, source, lower):
-    gap = division["folga_junta"] / 2
+    gap = division["joint_clearance"] / 2
     seam = division["x"]
     layout = tracks()
     solid = f"_{surface}_trilhos"
@@ -351,8 +351,8 @@ def halves(surface, source, lower):
 
 base_source, base_halves = halves("base", base, -reinforcement)
 lid_source, lid_halves = halves("tampa", cover, 22)
-for fit, allowance in division["folgas_chave"].items():
-    write(f"chave-{fit}", key_source("chave", allowance).rstrip() + " | align(z,min,0)\n")
+for fit, allowance in division["key_clearances"].items():
+    write(f"chave-{FIT_FILE_IDS.get(fit, fit)}", key_source("chave", allowance).rstrip() + " | align(z,min,0)\n")
 
 
 def placed(parts, height=0, spread=0):
@@ -369,7 +369,7 @@ def keys(surface, height, offset=0):
 
 bx, by = button["x"], button["y"]
 
-key = key_source("_chave", division["folgas_chave"]["nominal"])
+key = key_source("_chave", division["key_clearances"]["nominal"])
 write("montada", base_source, lid_source, key, *placed(base_halves),
       *panels, *placed(lid_halves, extra), hatch.rstrip() + f" | move(0,0,{extra})\n",
       *keys("base", -reinforcement), *keys("tampa", 22 + extra))
@@ -381,7 +381,7 @@ write("manutencao", base_source, lid_source, key, *placed(base_halves, spread=7)
       *keys("base", -reinforcement, -11), *keys("tampa", 22, 25 + extra),
       reference_parts.rstrip() + "\n")
 
-# Cupões de 3 mm para testar a junta em ambas as faces sem imprimir as metades.
+# Coupons of 3 mm to test the joint on both sides without printing the halves.
 coupon = f"_cupom = {box(0, -8, 1.5, 38, 48, 3)}"
 coupon = add_tracks(coupon, [(0, 0, 0)], 0) + "\n"
 for side, sign in (("esquerda", -1), ("direita", 1)):
@@ -392,12 +392,12 @@ write("junta-deslizante", coupon, key,
       "amostra_direita = _cupom | intersect(box(20,50,6) | move(10.125,-8,1.5)) | rot(180,0,0)\n",
       "chave = _chave | move(0,-16,-10) | rot(180,0,0)\n")
 write("amostra-inserto", finish(cut(f"amostra = {box(0, 0, 3, 20, 20, 6)}",
-                                   cylinder(0, 0, 5.2, insert["furo"], 6)), "0.46,0.56,0.61"))
-# Amostra do botão: placa de 3 mm com furo, moldura e saída do flat, para testar o módulo real.
+                                   cylinder(0, 0, 5.2, insert["hole_diameter"], 6)), "0.46,0.56,0.61"))
+# Button sample: 3 mm plate with hole, frame and exit of the ribbon cable, to test the actual module.
 sample = power_button(f"amostra = {box(0, 0, 23.5, 44, 34, 3)}", 0, 0)
 write("amostra-botao", finish(sample, "0.46,0.56,0.61").rstrip() + " | align(z,min,0)\n")
 
-# Gabarito vetorial com as coordenadas do CAD. O usuário confere a escala antes de usar.
+# Vector mounting template. Check the printed scale before use.
 colors = ("#244b7a", "#006d69", "#713900")
 outline_points = [(-half_x, y_front), (lobe_x, y_front), (lobe_x, lobe_front), (half_x, lobe_front),
                   (half_x, y_back), (-half_x, y_back)]
@@ -406,19 +406,19 @@ svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="380mm" height="260mm" viewBox="0 0 380 260">',
     '<rect width="380" height="260" fill="white"/>',
     f'<path d="{path} Z" fill="none" stroke="#333" stroke-width=".35"/>',
-    '<text x="190" y="11" text-anchor="middle" font-size="5" font-family="sans-serif">Positivo Vision R15 • gabarito provisório (sem bateria) • lado das dobradiças em cima</text>',
+    '<text x="190" y="11" text-anchor="middle" font-size="5" font-family="sans-serif">Positivo Vision R15 • provisional battery-free standoff template • hinge edge at top</text>',
     '<path d="M14 251 h100 M14 249 v4 M114 249 v4" stroke="#333" stroke-width=".35"/>',
     '<text x="52" y="257" font-size="3.5" font-family="sans-serif">100 mm</text>',
 ]
-for index, ((group_name, group), color) in enumerate(zip(CONFIG["pontos_de_apoio"].items(), colors)):
+for index, ((group_name, group), color) in enumerate(zip(CONFIG["mounts"].items(), colors)):
     label = group_name.replace("_", " ")
     svg.append(f'<text x="{130 + index * 57}" y="253" font-size="4" fill="{color}" font-family="sans-serif">{label}</text>')
-    for x, y, _, diameter in group["pontos"]:
+    for x, y, _, diameter in group["points"]:
         px, py = 190 + x, 130 - y
         svg.append(f'<circle cx="{px}" cy="{py}" r="{diameter / 2}" fill="none" stroke="{color}" stroke-width=".4"/>')
         svg.append(f'<path d="M{px-1.5} {py} h3 M{px} {py-1.5} v3" stroke="{color}" stroke-width=".35"/>')
         svg.append(f'<text x="{px+4}" y="{py-2}" font-size="3" fill="{color}" font-family="sans-serif">{x}, {y}</text>')
 px, py = 190 + bx, 130 - by
-svg.append(f'<circle cx="{px}" cy="{py}" r="{button["furo"] / 2}" fill="none" stroke="#b36b00" stroke-width=".4"/>')
-svg.append(f'<text x="{px+5}" y="{py-2}" font-size="3" fill="#b36b00" font-family="sans-serif">botão {bx}, {by}</text>')
+svg.append(f'<circle cx="{px}" cy="{py}" r="{button["hole_diameter"] / 2}" fill="none" stroke="#b36b00" stroke-width=".4"/>')
+svg.append(f'<text x="{px+5}" y="{py-2}" font-size="3" fill="#b36b00" font-family="sans-serif">button {bx}, {by}</text>')
 (OUT / "gabarito-apoios-1-1.svg").write_text("\n".join([*svg, "</svg>", ""]))

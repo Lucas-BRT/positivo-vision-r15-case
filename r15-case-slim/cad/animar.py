@@ -1,4 +1,4 @@
-"""Renderiza animações isométricas das cenas que também geram os arquivos GLB."""
+"""Render isometric animations of scenes that also generate GLB files."""
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -18,7 +18,7 @@ def render_animation(forma, scene):
     source = (ROOT / "cad" / f"{scene}.forma").read_text()
     names = tuple(dict.fromkeys(PART_NAME.findall(source)))
     if not names:
-        raise ValueError(f"{scene}: nenhuma peça para animar")
+        raise ValueError(f"{scene}: no parts to animate")
 
     destination = ROOT / "previas" / f"{scene}.gif"
     with TemporaryDirectory(dir=destination.parent) as temporary:
@@ -52,7 +52,7 @@ def render_animation(forma, scene):
             check=True,
         )
         temporary_gif.replace(destination)
-    print(f"Animação atualizada: {destination.relative_to(ROOT)}", flush=True)
+    print(f"Updated animation: {destination.relative_to(ROOT)}", flush=True)
 
 
 if __name__ == "__main__":

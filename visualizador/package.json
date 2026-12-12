@@ -1,5 +1,5 @@
 {
-  "name": "vision-r15-visualizador",
+  "name": "vision-r15-viewer",
   "private": true,
   "type": "module",
   "dependencies": {"three": "0.187.0"}

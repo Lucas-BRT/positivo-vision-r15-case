@@ -1,64 +1,64 @@
-# PETG por FFF na carcaça
+# FFF-printed PETG enclosures
 
-## O que orientação e modo de carga mudam?
-
-### Takeaway
-
-A resistência de um corpo de prova maciço à tração não é a resistência da tampa, de um trilho fino ou da junção sob flexão. Na literatura, o desempenho das interfaces depende fortemente da orientação e muda de acordo com o ensaio.
-
-### Cited Findings
-
-- Em PETG sem reforço, ASTM D638, 100% retilíneo, camada de 0,2 mm, bico de 0,4 mm a 240 °C, três corpos de prova por grupo, a resistência última foi 41,68 ± 1,56 MPa com o raster no eixo de carga contra 12,26 ± 0,14 MPa transversal na configuração do estudo. A compressão mudou menos, de 69,42 ± 0,85 para 62,64 ± 2,26 MPa (ASTM D695). A tenacidade à fratura de modo I caiu aproximadamente pela metade (ASTM D5045). [Anisotropy and Defect Tolerance of FFF-Manufactured PETG, tabelas 1–4](https://www.mdpi.com/2076-3417/16/19/9401)
-- Uma comparação de duas impressoras abertas com PETG, raster de 0°, ±45° e 90°, 100% retilíneo e ASTM D638, usa 23 ± 2 °C e amostras recém-impressas. A combinação de impressora e orientação alterou o resultado. A amostra tem duas repetições por condição e o experimento não testa flexão, juntas ou envelhecimento. [Experimental Analysis of Layer Orientation Effects in FFF with PETG](https://www.mdpi.com/2504-4494/10/2/64)
-- Um estudo de impressão com mudança de temperatura, velocidade, densidade e orientação observa diferenças mesmo para PETG de mesma fonte. Os autores explicitamente não ensaiaram flexão ou adesão entre camadas. [Effects of fused filament fabrication parameters on tensile performances](https://link.springer.com/article/10.1007/s44245-025-00158-8)
-
-### Inferences
-
-- Usar superfícies de apoio largas que carreguem em contato e cisalhamento, reduzir a alavanca que abre os lábios da junta e aplicar filetes onde as nervuras terminam. A orientação do corpo de prova deve repetir a posição real na mesa. Verificar no fatiador se raízes, paredes e pontos de engate têm trajetórias contínuas.
-- Para case de mesa, as cargas de teste mais representativas são flexão entre pés, abertura por torção e puxão perpendicular ao plano nas emendas. Aplicar o valor de 41,68 MPa à área nominal do encaixe seria uma extrapolação indevida.
-
-### Gaps
-
-- Sem ensaio na geometria e no PETG do projeto, não se conhece tensão admissível, limite de peso, vida útil, queda permissível ou fator de segurança da carcaça.
-
-## Triângulos, favo e perfis de reforço têm benefício comprovado?
+## What guidance and load mode change?
 
 ### Takeaway
 
-Triângulos servem para travar caminhos de carga em um painel, mas a forma do preenchimento no fatiador não prevê automaticamente a resistência de uma carcaça. A escolha depende da diferença entre rigidez e ruptura, do modo de carga e da geometria do ensaio.
+The strength of a solid tensile test body is not the strength of the lid, a thin rail or the bending junction. In the literature, the performance of the interfaces depends heavily on the orientation and changes according to the test.
 
 ### Cited Findings
 
-- Em tração ISO 527-2 a 23 ± 2 °C, com 30% de preenchimento, o PETG hexagonal alcançou 18,54 ± 0,67 MPa, o linear 16,99 ± 0,52 MPa e o triangular 14,15 ± 0,70 MPa. Triangular e linear exibiram maior módulo medido que o hexagonal. Em microscopia, os autores associam os vértices agudos do padrão triangular a concentrações de tensão. Os autores restringem a comparação de topologias ao regime de 30%; para o linear, 100% atingiu 31,35 ± 0,33 MPa. [Mechanical and Microstructural Response to Variable Infill, tabelas 3 e 5](https://www.mdpi.com/2073-4360/18/5/654)
-- Outro ensaio comparou triângulo, grade, octeto e hexágono nas densidades nominais de 25 a 100%, com um perfil e corpos distintos. A 25%, triângulo e grade ficaram quase empatados (21,12 e 21,06 MPa); o triângulo chegou a 31,05 MPa a 100% nominal, contra 27,05 MPa para a grade. A divergência com o ensaio de 30% ilustra a dependência do protocolo, do fatiamento e da seção. [Mechanical Properties of 3D-Printed PETG Samples, Results §3.1](https://iieta.org/node/15751)
-- Em painéis sanduíche com seis núcleos de PETG impresso, o núcleo pentagonal liderou em flexão (23,2 MPa e 322 N) e o núcleo hexagonal em tração (24,8 MPa). O estudo não testou núcleo triangular nem as juntas abertas da case. [Influence of lattice-core geometry on FDM-printed PETG sandwich panels](https://link.springer.com/article/10.1186/s44147-026-01164-7)
+- In PETG  without backup, ASTM D638, 100 Straight %, layer 0.2 mm, nozzle of 0.4 mm a 240 °C, three specimens per group, the last resistance was 41.68 ± 1.56 MPa with raster on load axle against 12.26 ± 0.14 Cross-sectional MPa in study configuration. Compression changed less, from 69.42 ± 0.85 for 62.64 ± 2.26 MPa (ASTM) D695). Mode I fracture toughness dropped approximately by half (ASTM) D5045). [Anisotropy and Defect Tolerance of FFF-Manufactured PETG tables 1–4](https://www.mdpi.com/2076-3417/16/19/9401)
+- A comparison of two open printers with PETG, raster of 0°, ±45° e 90°, 100 Straight % and ASTM D638, use 23 ± 2 °C and newly printed samples. The combination of printer and orientation changed the result. The sample has two repetitions per condition and the experiment does not test flexion, joints or aging. [ Experimental Analysis of Layer Guidance Effects in FFF with PETG](https://www.mdpi.com/2504-4494/10/2/64)
+- A printing study with temperature change, speed, density and orientation observes differences even for PETG from the same source. The authors explicitly did not test bending or adhesion between layers. [ Effects of fused filament manufacturing parameters on tensile performances](https://link.springer.com/article/10.1007/s44245-025-00158-8)
 
 ### Inferences
 
-- É mais útil desenhar nervuras CAD curtas, diagonais e conectadas a perímetro ou apoios que mudar a textura do infill do painel inteiro. Aumentar a altura da seção em pontos críticos e usar transições arredondadas é uma hipótese de melhora de rigidez em flexão; conferir folga interna e medir a deformação do conjunto.
-- Emenda em T deslocada evita fazer quatro extremidades coincidirem. Material contínuo entre dois pontos de apoio reduz o número de interfaces no caminho da carga. Costura longa no formato triangular pode transferir flexão para as extremidades finas e tornar montagem/tolerância piores.
-- Para comparar duas variantes, manter material, massa ou consumo de filamento, condições de impressão, apoio e tipo de carga iguais. Testar primeiro submontagens reais da junta e depois o conjunto inteiro.
+- Use wide support surfaces that load in contact and shearing, reduce the lever that opens the lips of the joint and apply fillets where the ribs end. The orientation of the test body must repeat the actual position on the table. Check on the slicer whether roots, walls and coupling points have continuous trajectories.
+- For table case, the most representative test loads are foot flexion, torsion aperture and pull perpendicular to the plane in the amendments. Applying the 41.68 MPa value to the nominal area of the fitting would be an undue extrapolation.
 
 ### Gaps
 
-- Os estudos citados não comparam diretamente painéis grandes com juntas removíveis, nervuras externas ou o layout do Positivo. Não há base para prometer ganho percentual, nem para escolher triangular, hexagonal ou gyroid como regra universal.
+-  Without testing the design geometry and PETG, no permissible voltage, weight limit, service life, permissible fall or carcass safety factor are known.
 
-## Por que o calor e o tempo importam para o encaixe?
+## What benefits do triangular ribs, honeycomb, and other reinforcement profiles provide?
 
 ### Takeaway
 
-PETG sofre fluência sob carga sustentada. Uma peça que entra firme no dia da montagem pode perder pré-carga durante o uso. Temperatura e desenho precisam ser avaliados separadamente para a aplicação real.
+Triangles are used to lock load paths on a panel, but the form of filling in the slicer does not automatically predict the strength of a housing. The choice depends on the difference between stiffness and rupture, load mode and test geometry.
 
 ### Cited Findings
 
-- No estudo de fluência sob tração, para tensão igual a 50% da resistência de cada orientação, a deformação de fluência em cinco horas foi cerca de 5% da deformação elástica inicial, e o valor aproximadamente dobrou em vinte horas. A 70%, o valor após cinco horas foi 25% (X) ou 7% (Y) da deformação elástica inicial. Os valores são relativos à deformação imediata e não deformação percentual da peça. Temperatura e umidade não foram investigadas como variáveis controladas. [Viscoelastic Creep of 3D-Printed PETG, §4.3 e conclusões](https://pmc.ncbi.nlm.nih.gov/articles/PMC12349189/)
-- Vaňková et al. fizeram ensaios monotônicos e cíclicos de tração e compressão em várias temperaturas, com PETG impresso horizontalmente, 100% de preenchimento e ±45°. O modelo identifica dependência térmica no módulo, escoamento e dano. Isso não oferece uma temperatura segura para os trilhos da case nem descreve a retenção de um engate real. [Polymer, 284, 126295](https://doi.org/10.1016/j.polymer.2023.126295)
+- In ISO traction 527-2 a 23 ± 2 °C, with 30 Fill %, the PETG hexagonal reached 18.54 ± 0.67 MPa, the linear 16.99 ± 0.52 MPa and the triangular 14.15 ± 0.70 MPa. Triangular and linear showed higher measured modulus than hexagonal. In microscopy, the authors associate the acute vertices of the triangular pattern to tension concentrations. The authors restrict the comparison of topologies to the regime of the 30%. for linear, 100% achieved 31.35 ± 0.33 MPa. [ Mechanical and Microstructural Response to Variable Infill, 3 and 5 tables](https://www.mdpi.com/2073-4360/18/5/654)
+-  Another test compared triangle, grid, octect and hexagon at nominal densities of 25 a 100%, with a different profile and bodies. 25%, triangle and grid were almost tied (21.12 and 21.06 MPa). the triangle has reached 31.05 MPa a 100Nominal % against 27.05 MPa for grid. The divergence with test of 30% illustrates the dependence of protocol, slicing and section. [ Mechanical Properties of 3D-Printed PETG Samples, Results §3.1](https://iieta.org/node/15751)
+- In sandwich panels with six cores of printed PETG, the pentagonal core led in bending (23.2 MPa and 322 N) and the hexagonal nucleus in traction (24.8 MPa). The study did not test the triangular core or the open joints of the case. [Influence of lattice-core geometry on FDM-printed PETG sandwich panels](https://link.springer.com/article/10.1186/s44147-026-01164-7)
 
 ### Inferences
 
-- Usar uma trajetória que capture mecanicamente a junta, com retenção independente do aperto, e reservar ao atrito o papel de ajuste. Em um clip, alguma deflexão durante a montagem pode ser útil; para uso contínuo, evitar depender de uma lingueta mantida fletida pela retenção.
-- Medir a temperatura nas juntas próximas ao exaustor. Comparar a folga, o deslocamento residual e o recuo da chave em temperatura ambiente e após exposição representativa, usando corpos de prova e massa substituta em vez da placa ou bateria reais. Repetir montagem e desmontagem com o material e processo finais.
+- It is more useful to draw short, diagonal and connected CAD ribs to perimeter or supports that change the texture of the whole panel infill. Increasing the height of the section in critical points and using rounded transitions is a possibility of improving flexural stiffness; confer internal clearance and measure the deformation of the set.
+- Displaced T amendment avoids making four ends coincide. Continuous material between two support points reduces the number of interfaces on the load path. Long stitching in triangular format can transfer flexion to fine ends and make mounting/tolerance worse.
+- To compare two variants, keep material, mass or filament consumption, print conditions, support and load type equal. Test first real subassembly of the joint and then the whole set.
 
 ### Gaps
 
-- Faltam a temperatura real do encaixe, a história de carga, o tipo de PETG do fabricante, a configuração de extrusão da impressora e um ensaio de ciclo do novo conjunto. Não é possível converter resultados de horas em garantia para meses ou anos.
+- The studies cited do not directly compare large panels with removable joints, external ribs or the Positive layout. There is no basis to promise percentage gain, nor to choose triangular, hexagonal or gyroid as a universal rule.
+
+## Why does the heat and time matter for the fitting?
+
+### Takeaway
+
+PETG suffers fluency under sustained load. A piece that enters firm on the day of assembly may lose preload during use. Temperature and drawing need to be evaluated separately for the actual application.
+
+### Cited Findings
+
+- In the tensile fluency study, for voltage equal to 50% of the resistance of each orientation, the fluency strain in five hours was about 5% of initial elastic deformation, and the value approximately doubled in twenty hours. 70%, the value after five hours was 25% (X) or 7% (Y) of the initial elastic deformation. The values are related to the immediate deformation and not percentage deformation of the part. Temperature and humidity were not investigated as controlled variables. [ Viscoelastic Creep of 3D-Printed PETG, §4.3 and conclusions](https://pmc.ncbi.nlm.nih.gov/articles/PMC12349189/)
+- Va.ková et al. performed monotonic and cyclic tensile and compression tests at various temperatures, with PETG printed horizontally, 100 % fill and ±45°. The model identifies thermal dependence in the module, flow and damage. This does not offer a safe temperature for the case tracks nor describes the retention of a real coupling. [Polymer, 284, 126295](https://doi.org/10.1016/j.polymer.2023.126295)
+
+### Inferences
+
+- Use a trajectory that mechanically captures the joint, with retention independent of the grip, and reserve the adjustment paper to friction. In a clip, some deflection during assembly may be useful. for continuous use, avoid depending on a tongue held flexed by the retention.
+-  Measure the temperature in the joints near the exhaust. Compare the slack, residual displacement and key indentation at room temperature and after representative exposure, using test bodies and substitute mass instead of the actual plate or battery. Repeat assembly and disassembly with the final material and process.
+
+### Gaps
+
+- The actual temperature of the fitting, the load history, the manufacturer's PETG type, the printer extrusion configuration and a cycle test of the new set are missing. It is not possible to convert hours results into warranty for months or years.

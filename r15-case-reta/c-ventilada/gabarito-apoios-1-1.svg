@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="354mm" height="187mm" viewBox="0 0 354 187">
 <rect width="354" height="187" fill="white"/>
 <rect x="20" y="20" width="314" height="127" fill="none" stroke="#333" stroke-width=".35"/>
-<text x="177" y="11" text-anchor="middle" font-size="5" font-family="sans-serif">Positivo Vision R15 • gabarito provisório (retangular, sem bateria) • lado das dobradiças em cima</text>
+<text x="177" y="11" text-anchor="middle" font-size="5" font-family="sans-serif">Positivo Vision R15 • provisional rectangular standoff template • hinge edge at top</text>
 <path d="M14 177 h100 M14 175 v4 M114 175 v4" stroke="#333" stroke-width=".35"/>
-<text x="130" y="180" font-size="4" fill="#244b7a" font-family="sans-serif">placa mae</text>
+<text x="130" y="180" font-size="4" fill="#244b7a" font-family="sans-serif">mainboard</text>
 <circle cx="39.150000000000006" cy="129.5" r="3.5" fill="none" stroke="#244b7a" stroke-width=".4"/>
 <path d="M37.650000000000006 129.5 h3 M39.150000000000006 128.0 v3" stroke="#244b7a" stroke-width=".35"/>
 <text x="43.150000000000006" y="127.5" font-size="3" fill="#244b7a" font-family="sans-serif">-137.85, 3.5</text>
@@ -25,14 +25,14 @@
 <circle cx="190.45" cy="121.5" r="3.5" fill="none" stroke="#244b7a" stroke-width=".4"/>
 <path d="M188.95 121.5 h3 M190.45 120.0 v3" stroke="#244b7a" stroke-width=".35"/>
 <text x="194.45" y="119.5" font-size="3" fill="#244b7a" font-family="sans-serif">13.45, 11.5</text>
-<text x="187" y="180" font-size="4" fill="#006d69" font-family="sans-serif">placa botao</text>
+<text x="187" y="180" font-size="4" fill="#006d69" font-family="sans-serif">power button board</text>
 <circle cx="35.150000000000006" cy="41.5" r="3.0" fill="none" stroke="#006d69" stroke-width=".4"/>
 <path d="M33.650000000000006 41.5 h3 M35.150000000000006 40.0 v3" stroke="#006d69" stroke-width=".35"/>
 <text x="39.150000000000006" y="39.5" font-size="3" fill="#006d69" font-family="sans-serif">-141.85, 91.5</text>
 <circle cx="73.15" cy="41.5" r="3.0" fill="none" stroke="#006d69" stroke-width=".4"/>
 <path d="M71.65 41.5 h3 M73.15 40.0 v3" stroke="#006d69" stroke-width=".35"/>
 <text x="77.15" y="39.5" font-size="3" fill="#006d69" font-family="sans-serif">-103.85, 91.5</text>
-<text x="244" y="180" font-size="4" fill="#713900" font-family="sans-serif">cooler</text>
+<text x="244" y="180" font-size="4" fill="#713900" font-family="sans-serif">blower</text>
 <circle cx="258.15" cy="128" r="3.5" fill="none" stroke="#713900" stroke-width=".4"/>
 <path d="M256.65 128 h3 M258.15 126.5 v3" stroke="#713900" stroke-width=".35"/>
 <text x="262.15" y="126" font-size="3" fill="#713900" font-family="sans-serif">81.15, 5</text>
@@ -42,6 +42,6 @@
 <circle cx="314.15" cy="60" r="3.5" fill="none" stroke="#713900" stroke-width=".4"/>
 <path d="M312.65 60 h3 M314.15 58.5 v3" stroke="#713900" stroke-width=".35"/>
 <text x="318.15" y="58" font-size="3" fill="#713900" font-family="sans-serif">137.15, 73</text>
-<circle cx="57.150000000000006" cy="41" r="3.5" fill="none" stroke="#b36b00" stroke-width=".4"/>
-<text x="62.150000000000006" y="39" font-size="3" fill="#b36b00" font-family="sans-serif">botão -119.85, 92</text>
+<circle cx="52.650000000000006" cy="41.25" r="3.5" fill="none" stroke="#b36b00" stroke-width=".4"/>
+<text x="57.650000000000006" y="39.25" font-size="3" fill="#b36b00" font-family="sans-serif">button -124.35, 91.75</text>
 </svg>

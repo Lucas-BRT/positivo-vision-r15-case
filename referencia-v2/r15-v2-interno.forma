@@ -1,5 +1,5 @@
 units("mm")
-# Vision R15 • medidas estimadas, sem validação física
+# Vision R15 • estimated dimensions pending physical validation
 _ext = box(352,228,22) | bevel(vertical,9,8) | bevel(bottom_rim,1.5,3) | move(0,0,11)
 _int = box(347,223,25) | bevel(vertical,6.5,8) | move(0,0,15)
 base = _ext | cut(_int)

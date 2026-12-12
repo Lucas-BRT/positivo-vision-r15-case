@@ -1,31 +1,31 @@
 {
-  "contorno": {
+  "outline": {
     "x": 176,
-    "y_tras": 114,
-    "corpo_y_frente": -34,
-    "lobo_x_esq": 128,
-    "lobo_y_frente": -88
+    "rear_y": 114,
+    "body_front_y": -34,
+    "lobe_left_x": 128,
+    "lobe_front_y": -88
   },
-  "divisao": {
-    "folga_junta": 0.25,
+  "split": {
+    "joint_clearance": 0.25,
     "x": 24,
-    "unioes_y": [
+    "joint_y": [
       -3,
       38,
       79
     ],
-    "reforco_fundo": 1.5,
-    "folgas_chave": {
-      "firme": 0.12,
+    "floor_reinforcement": 1.5,
+    "key_clearances": {
+      "tight": 0.12,
       "nominal": 0.24,
-      "livre": 0.36
+      "loose": 0.36
     }
   },
-  "altura_extra": 6,
-  "pes": {
-    "diametro_rebaixo": 16,
-    "profundidade": 0.8,
-    "pontos": [
+  "height_offset": 6,
+  "feet": {
+    "recess_diameter": 16,
+    "depth": 0.8,
+    "points": [
       [
         -149,
         -14
@@ -44,39 +44,39 @@
       ]
     ]
   },
-  "inserto_m3": {
-    "furo": 4.0
+  "m3_insert": {
+    "hole_diameter": 4.0
   },
-  "laterais": {
-    "esquerda": {
+  "side_panels": {
+    "left": {
       "y0": -17,
       "y1": 108,
-      "corte_y0": -13,
-      "corte_y1": 98,
-      "parafusos_y": [
+      "opening_y0": -13,
+      "opening_y1": 98,
+      "screw_y": [
         -8,
         103
       ]
     },
-    "direita": {
+    "right": {
       "y0": -86,
       "y1": 108,
-      "corte_y0": -83.5,
-      "corte_y1": 98,
-      "parafusos_y": [
+      "opening_y0": -83.5,
+      "opening_y1": 98,
+      "screw_y": [
         -18,
         103
       ]
     }
   },
-  "tampa": {
-    "janela": [
+  "lid": {
+    "access_opening": [
       -71,
       40,
       124,
       84
     ],
-    "parafusos_portinhola": [
+    "hatch_screws": [
       [
         -71,
         2
@@ -86,7 +86,7 @@
         78
       ]
     ],
-    "postes": [
+    "standoffs": [
       [
         -160,
         -21
@@ -104,27 +104,27 @@
         -62
       ]
     ],
-    "botao": {
+    "power_button": {
       "x": -141,
       "y": 92,
-      "furo": 7.0,
-      "moldura": [
+      "hole_diameter": 7.0,
+      "frame": [
         26,
         18,
         5
       ],
-      "cavidade": [
+      "cavity": [
         22,
         14
       ],
-      "saida_flat": 12
+      "ribbon_exit": 12
     }
   },
-  "pontos_de_apoio": {
-    "placa_mae": {
-      "diametro_piloto": 1.5,
-      "profundidade_piloto": 2.7,
-      "pontos": [
+  "mounts": {
+    "mainboard": {
+      "pilot_diameter": 1.5,
+      "pilot_depth": 2.7,
+      "points": [
         [
           -159,
           3.5,
@@ -169,10 +169,10 @@
         ]
       ]
     },
-    "placa_auxiliar": {
-      "diametro_piloto": 1.5,
-      "profundidade_piloto": 2.7,
-      "pontos": [
+    "auxiliary_board": {
+      "pilot_diameter": 1.5,
+      "pilot_depth": 2.7,
+      "points": [
         [
           150,
           -79,
@@ -187,10 +187,10 @@
         ]
       ]
     },
-    "cooler": {
-      "diametro_piloto": 1.5,
-      "profundidade_piloto": 2.6,
-      "pontos": [
+    "blower": {
+      "pilot_diameter": 1.5,
+      "pilot_depth": 2.6,
+      "points": [
         [
           60,
           5,
@@ -211,10 +211,10 @@
         ]
       ]
     },
-    "placa_botao": {
-      "diametro_piloto": 1.5,
-      "profundidade_piloto": 2.7,
-      "pontos": [
+    "power_button_board": {
+      "pilot_diameter": 1.5,
+      "pilot_depth": 2.7,
+      "points": [
         [
           -163,
           91.5,
@@ -230,7 +230,7 @@
       ]
     }
   },
-  "guias": [
+  "guides": [
     [
       -132,
       109,
@@ -302,9 +302,9 @@
       3
     ]
   ],
-  "ventilacao": {
+  "ventilation": {
     "x": 88,
     "y": 39,
-    "raio": 30
+    "radius": 30
   }
 }

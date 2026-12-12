@@ -1,29 +1,25 @@
-# Placa-mãe do Vision R15 (N15EPE), modelo isolado
+# Vision R15 (N15EPE) motherboard model
 
-Primeira versão **preliminar**, feita só com fotos. Serve para planejar a case, não para fabricar.
+This preliminary model uses photographs to estimate the board dimensions and component positions.
 
-![Vista de topo](previas/placa-topo.png)
+![Motherboard from above](previas/placa-topo.png)
 
-- Modelo: [`modelos/placa.glb`](modelos/placa.glb). Fonte: [`cad/componentes.json`](cad/componentes.json), gerado por `python3 cad/gerar.py`.
-- Placa de 229 × 83 mm, com a face dos componentes para cima. X corre ao longo da placa a partir das portas, Y a partir da borda da dobradiça, Z para cima.
-- Identificação na serigrafia: `N15EPE-POWER-FPC-V1`, `CYD-2P026198`; flat `N15EPE-AB528_USB_BOARD_FPC_V1.0`; controlador ITE IT8987E; cooler YINGFAN 3E6 (5 V, 0,5 A).
+- [GLB model](modelos/placa.glb) and [component data](cad/componentes.json). Run `python3 cad/gerar.py` to generate the Forma source.
+- The board measures 229 × 83 mm with the component side up. X starts at the port edge, Y at the hinge edge, and Z points up.
+- Board markings are `N15EPE-POWER-FPC-V1` and `CYD-2P026198`. The ribbon is marked `N15EPE-AB528_USB_BOARD_FPC_V1.0`. The controller is the ITE IT8987E, and the YINGFAN 3E6 blower is marked 5 V, 0.5 A.
 
-## Como foi medido
+## Measurement method
 
-- A foto de base é a [`oxidezap-EB80E892`](fotos/oxidezap-EB80E892.jpg), que tem um SSD M.2 2280 (80 mm) ao lado da placa. As demais (`placa/fotos/`) serviram para identificar peças.
-- Escala na imagem recortada e ampliada: **8,28 px/mm**. Conferi por dois caminhos independentes:
-  - O espaço entre os apoios M.2 2280 e 2242 deu 36,6 mm, contra os 38 mm da norma.
-  - O espaçamento entre HDMI, USB-A, USB-A e USB-C bateu com o do manual (±1 mm).
-- Os dois módulos de RAM (69,6 mm) deram 67,6 mm, o que sugere cerca de 3% de erro.
-- Cada peça em `componentes.json` tem a coluna `confianca`. As posições XY das portas, do M.2 e da RAM são as mais confiáveis. As alturas (Z) são quase todas estimadas ou tiradas de norma.
+- The [reference photo](fotos/oxidezap-EB80E892.jpg) shows an 80 mm M.2 2280 SSD beside the board. Other photos in `fotos/` help identify parts.
+- The cropped image was scaled to 8.28 px/mm. The M.2 2280 and 2242 mounting points measured 36.6 mm apart, compared with the standard 38 mm. HDMI and USB spacing matched the manual within ±1 mm.
+- The 69.6 mm RAM modules measured 67.6 mm in the image, suggesting about 3% scale error.
+- The `confidence` field in `componentes.json` distinguishes photo measurements, estimates, and standard dimensions. Port, M.2, and RAM positions in XY have the best evidence. Most Z dimensions are estimates.
 
-## O que está faltando
+## Measurements still needed
 
-- Contorno real da placa (recortes, cantos, entalhes). Está como retângulo.
-- Furos de fixação da placa e posição dos parafusos. Não apareceram nas fotos.
-- Espessura da placa (assumi 1,0 mm) e alturas reais dos conectores, medidas de lado.
-- Região do dissipador: a posição do CPU, o trajeto real do tubo de calor e a altura. O tubo está como duas barras.
-- Os conectores flat menores (`fpc_a` a `fpc_d`), que têm função e pinagem desconhecidas.
-- O lado de baixo da placa, que não foi fotografado.
+- Board outline, including corners, notches, mounting-hole positions, and thickness (currently assumed to be 1.0 mm).
+- Actual port heights, CPU location, and the heat pipe's route and height. The model approximates the heat pipe with two bars.
+- Functions and pinouts of the small FPC connectors, including `fpc_a` through `fpc_d`.
+- Clearance under the board, which was unavailable in the photos.
 
-Para fechar: uma foto de topo (câmera paralela, sem flash direto) com uma régua ao lado e fotos de perfil das bordas. Medidas com paquímetro bastam para corrigir a escala e as alturas.
+An overhead photo with a ruler in the board plane and edge-on photos would help refine the model. Caliper measurements can confirm the dimensions directly.

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vision R15 · Prévia da case</title>
+  <title>Vision R15 · Case preview</title>
   <link rel="stylesheet" href="/estilo.css">
   <script type="importmap">
     {"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}
@@ -13,35 +13,37 @@
 <body>
   <header>
     <h1>Vision R15</h1>
-    <label>Projeto
-      <select id="projeto">
-        <option value="r15-case">Case com bateria</option>
-        <option value="r15-case-slim">Case sem bateria (v2)</option>
-        <option value="r15-case-reta/a-padrao">Reta A: padrão (retangular)</option>
-        <option value="r15-case-reta/b-baixa">Reta B: baixa</option>
-        <option value="r15-case-reta/c-ventilada">Reta C: ventilada</option>
-        <option value="r15-case-slim-v3/a-padrao">Slim v3 A: padrão</option>
-        <option value="r15-case-slim-v3/b-baixa">Slim v3 B: baixa</option>
-        <option value="r15-case-slim-v3/c-ventilada">Slim v3 C: ventilada</option>
-        <option value="placa">Placa-mãe</option>
+    <label>Project
+      <select id="project">
+        <option value="r15-case">Case with battery</option>
+        <option value="r15-case-slim">Battery-free case (v2)</option>
+        <option value="r15-case-reta/a-padrao">Rectangular A (standard)</option>
+        <option value="r15-case-reta/b-baixa">Rectangular B (low-profile)</option>
+        <option value="r15-case-reta/c-ventilada">Rectangular C (ventilated)</option>
+        <option value="r15-case-slim-v3/a-padrao">Slim v3 A (standard)</option>
+        <option value="r15-case-slim-v3/b-baixa">Slim v3 B (low-profile)</option>
+        <option value="r15-case-slim-v3/c-ventilada">Slim v3 C (ventilated)</option>
+        <option value="placa">Motherboard</option>
       </select>
     </label>
-    <label>Vista
-      <select id="modelo">
-        <option value="montada">Montada</option>
-        <option value="manutencao">Explodida</option>
-      </select>
+    <label>Explosion
+      <input id="explosion" type="range" min="0" max="100" step="1" value="0" aria-label="Explosion level">
+      <output id="explosion-value" for="explosion">0%</output>
     </label>
-    <label>Peça <select id="peca" disabled><option value="">Selecione</option></select></label>
-    <button id="mover" aria-pressed="true">Mover</button>
-    <button id="girar" aria-pressed="false">Girar</button>
-    <button id="repor-pecas">Repor peças</button>
-    <button id="enquadrar">Enquadrar</button>
+    <button id="animate" aria-pressed="false">Animate</button>
+    <label>Color <select id="color"></select></label>
+    <label><input id="layers" type="checkbox" checked> Layer texture</label>
+    <label><input id="shadows" type="checkbox" checked> Shadows</label>
+    <label>Part <select id="part" disabled><option value="">Select a part</option></select></label>
+    <button id="move" aria-pressed="true">Move</button>
+    <button id="rotate" aria-pressed="false">Rotate</button>
+    <button id="reset-parts">Reset parts</button>
+    <button id="frame">Fit view</button>
   </header>
-  <main id="visor" aria-label="Prévia interativa da case"></main>
+  <main id="viewer" aria-label="Interactive case preview"></main>
   <footer>
-    <p>Clique numa peça e arraste um eixo. Arraste no vazio para orbitar e role para aproximar.</p>
-    <p id="status" role="status">Carregando modelo…</p>
+    <p>Select a part and drag an axis. Drag the background to orbit and scroll to zoom.</p>
+    <p id="status" role="status">Loading model…</p>
   </footer>
 </body>
 </html>

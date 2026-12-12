@@ -1,44 +1,44 @@
-# Case para servidor Positivo Vision R15 (sem bateria, `r15-case-slim`)
+# Positivo Vision R15 Slim v2 server case
 
-Variante para usar o Vision R15 (N15EPE) **ligado direto no carregador**, sem bateria, sem tela e sem teclado. Ela deriva de [`r15-case`](../r15-case/README.md) (com bateria) e parte das mesmas medidas, com cinco mudanças:
+Slim v2 runs the Vision R15 (N15EPE) from the charger, without its battery, screen, or keyboard. It uses the same reference measurements as the [battery-equipped design](../r15-case/README.md).
 
-| | `r15-case` (com bateria) | `r15-case-slim` (sem bateria) |
+| | `r15-case` (with battery) | `r15-case-slim` (no battery) |
 |---|---|---|
-| Planta | retângulo 352 × 228 mm | **L** de 352 × 202 mm (corpo 352 × 148 + aba de 48 mm para a placa auxiliar). Área ≈ 32% menor |
-| Bateria | 4 apoios e volume reservado | removida; os 4 apoios e as guias da frente foram retirados |
-| Emendas | 4 quadrantes por camada, 8 chaves por camada | **2 metades** por camada, uma emenda reta, **3 chaves** por camada |
-| Peças grandes | 8 painéis + 16 chaves | **4 painéis + 6 chaves** |
-| Botão de energia | furo Ø12,3 mm em X −137 (posição estimada do original) | **moldura e furo na tampa, à direita do M.2 e da RAM** (X −36, Y +98), para o módulo do botão com o flat dobrado |
+|  Plant |  rectangle 352 × 228 mm | **L** of 352 × 202 mm (body) 352 × 148 + tab 48 mm for the auxiliary plate). 32% lower |
+|  Battery | 4 supports and reserved volume |  removed. 4 supports and front guides were removed |
+|  Amendments | 4 quadrants per layer, 8 keys per layer | **2  halfs** per layer, a straight seam, **3  keys** per layer |
+|  Large pieces | 8 panels + 16 keys | **4 panels + 6 keys** |
+| Power button | Ø12.3 mm in X −137 (estimated original position) | ** frame and hole in the lid, to the right of the M.2 and RAM** (X −36, Y +98), for the button module with the ribbon cable folded |
 
-## Case montada e vista explodida
+## Assembled and exploded views
 
-| Case montada | Vista explodida |
+| Assembled case | Exploded view |
 |---|---|
-| ![Case slim montada em vista isométrica](previas/montada.png) | ![Vista explodida com metades, chaves, eletrônica e o flat do botão em laranja](previas/manutencao.png) |
-| ![Giro da case montada](previas/montada.gif) | ![Giro da vista explodida](previas/manutencao.gif) |
+| ![Slim case mounted in isometric view](previas/montada.png) | ![Exploded view with halves, keys, electronics and the orange button ribbon](previas/manutencao.png) |
+| ![Mounted Case Spin](previas/montada.gif) | ![Rotating exploded view](previas/manutencao.gif) |
 
-[Detalhe da chave deslizante](previas/junta-deslizante.png)
+[ Detail of the sliding key](previas/junta-deslizante.png)
 
-- [Modelo montado](modelos/montada.glb) e [vista explodida](modelos/manutencao.glb) para abrir no F3D.
-- [STLs](modelos/) e [guia de impressão em mesa de 220 mm](docs/impressao-220.md).
-- [Botão de energia, alimentação sem bateria e riscos](docs/sem-bateria.md). **Leia antes de imprimir.**
-- [Lista de materiais](docs/lista-de-materiais.md) e [gabarito de apoios em escala 1:1](docs/gabarito-apoios-1-1.svg).
-- [Cotas ajustáveis](cad/cotas.json). A base de medidas, a montagem geral e a pesquisa sobre o PETG estão em [`r15-case`](../r15-case/docs/montagem.md) e em [reports](../reports/).
+- [Assembled model](modelos/montada.glb) and [ exploded model](modelos/manutencao.glb) to open in F3D.
+- [STLs](modelos/) e [220 mm print-bed guide](docs/impressao-220.md).
+- [Power button, battery-free power and risk](docs/sem-bateria.md). **Read before printing.**
+- [ List of materials](docs/lista-de-materiais.md) e [1:1 support template](docs/gabarito-apoios-1-1.svg).
+- [Adjustable dimensions](cad/cotas.json). The measurement base, general assembly and research on PETG are in [`r15-case`](../r15-case/docs/montagem.md) and [ reports](../reports/).
 
-## Como as peças se dividem
+## How the panels split
 
-A base e a tampa têm duas metades cada, separadas por uma emenda reta em X = +24 mm. O corte passa entre a janela de manutenção e a grelha do cooler, então não atravessa RAM, SSD nem o ventilador. A metade esquerda mede 200 × 148 mm e a direita 152 × 202 mm, ambas dentro de uma mesa de 220 × 220 mm. As chaves de cauda de andorinha são as mesmas da v7 (19,4 × 24 × 3,65 mm, três folgas). Ficam em Y = −3, +38 e +79 mm, com as entradas voltadas para a frente.
+The base and lid each split along X = +24 mm between the access opening and the blower grille, clear of the RAM and SSD. The left half measures 200 × 148 mm and the right half 152 × 202 mm. Both fit a 220 × 220 mm print bed. The 19.4 × 24 × 3.65 mm dovetail keys use the v7 geometry and come in three clearances. They slide in from the front at Y = −3, +38, and +79 mm.
 
-## Prévia da versão atual
+## Preview of the current version
 
-Para selecionar e mover as peças no navegador: `npm ci --prefix ../visualizador`, depois `node ../visualizador/servidor.mjs r15-case-slim` e abra <http://127.0.0.1:38767/>. Para o F3D, use `./abrir-previa.sh`.
+To select and move the parts in the browser: `npm ci --prefix ../visualizador`, then `node ../visualizador/servidor.mjs r15-case-slim` and open <http://127.0.0.1:38767/>. For F3D, use `./abrir-previa.sh`.
 
-## Gerar os arquivos
+## Generate files
 
-Python 3.9+, FFmpeg e o binário Sculta/Forma 0.4.6. O script escreve as fontes Forma em `cad/`, os STLs e GLBs em `modelos/` e atualiza `previas/`.
+Python 3.9+, FFmpeg and Sculta/Forma 0.4.6 binary. The script writes Forma sources in `cad/`, STLs and GLBs in `modelos/` and updates `previas/`.
 
 ```bash
-FORMA=/caminho/para/forma ./gerar-modelos.sh
+FORMA=/path/to/forma ./gerar-modelos.sh
 ```
 
-**Estado:** todos os STLs foram gerados e as malhas passam na checagem de malha fechada do Forma. Não há validação física. As posições dos apoios, dos recortes, do botão, a retirada do cooler e o desempenho térmico precisam de conferência com a peça real, como na variante com bateria.
+**State:** all STLs were generated and meshes pass in the Forma’s watertightness check. There is no physical validation. The positions of the supports, clippings, the button, blower clearance and the thermal performance need to be checked with the real part, as in the battery variant.

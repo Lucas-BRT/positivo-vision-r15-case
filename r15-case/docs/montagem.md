@@ -1,48 +1,48 @@
-# Montagem e validação
+# Assembly and validation
 
-## Peças
+## Parts
 
-| Peça | Função |
+| Part |  Function |
 |---|---|
-| `base.stl` | Fundo com apoios perfurados, guias internas e quatro pontos da tampa |
-| `tampa.stl` | Tampa com guias de alinhamento, entrada de ar, grelhas de som e furo para botão |
-| `portinhola.stl` | Acesso superior a RAM e SSD, com dois parafusos e rebaixo para o dedo |
-| `lateral-hdmi.stl` | HDMI, dois USB-A, USB-C e recorte para a ferragem da trava original |
-| `lateral-energia.stl` | Alimentação DC, USB-A, SD, áudio e 18 fendas de exaustão |
-| `amostra-inserto.stl` | Pilar de teste para o furo nominal do inserto M3 |
+| `base.stl` |  Background with drilled supports, internal guides and four cover points |
+| `tampa.stl` | Cap with alignment guides, air input, sound grids and button hole |
+| `portinhola.stl` | Access superior to RAM and SSD, with two screws and lower to the finger |
+| `lateral-hdmi.stl` | HDMI, two USB-A, USB-C and clipping for the original lock hardware |
+| `lateral-energia.stl` | DC, USB-A, SD, audio and 18 exhaust slots |
+| `amostra-inserto.stl` | Test column for nominal insert hole M3 |
 
-As duas laterais saem para fora. A instalação das placas é feita com elas retiradas. A trava Kensington só tem função estrutural se a ferragem original puder ser reaproveitada e devidamente apoiada.
+The two sides come out. Installation of the plates is done with them removed. Kensington lock only has structural function if the original hardware can be reused and properly supported.
 
-## Ferragens
+## Hardware
 
-Veja a [lista de materiais](lista-de-materiais.md) para as quantidades de compra e as medidas pendentes. O [guia de energia](energia-e-termica.md) cobre a fonte e o teste térmico.
+See [list of materials](lista-de-materiais.md) for purchase quantities and pending measures. [power guide](energia-e-termica.md) covers the source and the thermal test.
 
-| Ponto | Ferragem de partida | Conferir |
+| Point |  Starting lock | Check |
 |---|---|---|
-| Tampa principal | 4 M3 × 0,5 de cabeça baixa e 4 insertos térmicos M3 | Comprimento útil após o rebaixo, cabeça e profundidade dos furos cegos |
-| Laterais | 2 M3 por lateral e 4 insertos M3 no total | O parafuso passa pelos 3 mm da régua, atravessa a folga e entra no inserto sem chegar aos conectores |
-| Portinhola | 2 M3 de cabeça baixa e 2 insertos M3 curtos | A espessura útil da travessa é pequena. Verifique a profundidade antes de encomendar o comprimento |
-| Placa-mãe, placa auxiliar, bateria, cooler e SSD | Parafusos e ferragens originais por posição | Identifique rosca, comprimento, apoios e contatos metálicos do chassi antes de aproveitar |
-| Botão | Modelo de painel nominal de 12 mm com a porca do próprio botão, se compatível | O furo é Ø12,3 mm. Confira corpo, terminais e ligação. A montagem do botão original requer medir o suporte dele |
+| Main cap | 4 M3 × 0.5 with low head and 4 thermal inserts M3 |  Useful length after the bass, head and depth of the blind holes |
+|  Lateral | 2 M3 per side and 4 inserts M3 in total | The screw passes through the 3 mm of the ruler, crosses the clearance and enters the insert without reaching the connectors |
+| Access hatch | 2 M3 with low head 2 inserts M3 short | The useful thickness of the platter is small. Check the depth before ordering the length |
+|  Motherboard, auxiliary board, battery, cooler and SSD | Original position screws and fittings |  Identify thread, length, supports and metal chassis contacts before taking advantage |
+|  Button | 12 mm nominal panel model with the nut of the button itself, if compatible | The hole is Ø12.3 mm. Check body, terminals and connection. The assembly of the original button requires measuring its support |
 
-O furo inicial dos insertos na carcaça é Ø4,0 mm. Ajuste a cota ao inserto real e teste no mesmo PETG da case. A configuração usa pilotos de Ø1,5 mm nos apoios dos componentes como ponto de partida. Eles precisam ser alterados pela rosca e pela profundidade reais. O comprimento de cada parafuso é determinado com as peças em mãos e com a ponta fora do espaço de placas e bateria. Instale os insertos na carcaça vazia. [Guia do fabricante de insertos](https://www.spirol.com/resources/white-papers/how-to-design-the-proper-hole-for-heat-ultrasonic-inserts/)
+The initial hole of the inserts in the carcass is Ø4.0 mm. Adjust the quota to the actual insert and test on it PETG The configuration uses Ø1 pilots.5 mm on the support of the components as starting point. They need to be changed by the actual thread and depth. The length of each screw is determined with the parts in hand and with the tip out of the plate and battery space. Install the inserts in the empty housing. [ Insert manufacturer's guide](https://www.spirol.com/resources/white-papers/how-to-design-the-proper-hole-for-heat-ultrasonic-inserts/)
 
-## Conferência de encaixe
+## Fit checks
 
-1. Abra o gabarito SVG e imprima em tamanho real, em A3 ou dividido em folhas. A barra de referência deve medir 100 mm. Compare os centros com a carcaça original. Registre a altura dos apoios e a posição de tudo que se projeta sob a placa.
-2. Corrija os centros e as alturas no JSON. Os pontos são [X, Y, topo Z, diâmetro externo] em mm. X negativo é o lado HDMI, Y positivo aponta para as antigas dobradiças e Z zero é a face externa do fundo. Os centros dos recortes de portas são herdados do arquivo Forma de referência da v2. Ajuste cada recorte pelo plugue real.
-3. Imprima as laterais e a amostra de inserto primeiro. Confira alinhamento horizontal e vertical, recuo do conector, passagem da cabeça dos cabos e acesso ao SD. Teste especialmente HDMI, USB-C e energia. A face da régua tem Ø3,4 mm de passagem para os parafusos.
-4. Monte a seco com a bateria desconectada. Verifique se a placa e a placa auxiliar assentam nos apoios, se é possível retirá-las, se as fitas chegam aos conectores e se a bateria repousa sem pressão. Preserve os isolantes e os pontos de aterramento originais. Teste os apoios a partir do fundo real da placa.
-5. Teste abrir as travas dos SO-DIMM, inclinar os módulos, acessar o parafuso do SSD na vertical e retirar o SSD. A janela da tampa mede nominalmente 132 × 88 mm. Ajuste cabeça de parafuso e bordas da janela se os módulos tocarem na travessa.
-6. Fixe os alto-falantes e as antenas junto às suas guias com a fixação compatível com as peças originais. As guias localizam as peças, e as medidas de fixação dependem do conjunto desmontado. Deixe alívio nos fios e confira que o movimento da tampa não puxa os cabos. O modelo reserva a região traseira para isso.
-7. Confira o espaço entre o blower e a tampa e entre o radiador e a saída. Use a vedação ou o duto original se for reaproveitável. A vedação nova depende do vão medido. Teste ligar pelo botão com tela e teclado desconectados, ajude a identificar o estado pelos LEDs originais e avalie a recuperação após perda de energia. Compare temperaturas sob carga com e sem tampa. [Manual N15EPE do Vision R15](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v4.pdf#page=4)
+1. Open the SVG template and print in real size, in A3 or divided into sheets. The reference bar must measure 100 mm. Compare the centers with the original housing. Register the height of the supports and the position of everything that is projected under the plate.
+2.  Correct the centers and heights in JSON. The dots are [X, Y, top Z, external diameter] in mm. Negative X is the HDMI side, positive Y points to the old hinges and zero Z is the outer face of the background. Centers of the port clippings are inherited from the v2 reference form file. Adjust each clipping by the real plug.
+3. Print the sides and insert sample first. Check horizontal and vertical alignment, connector indentation, cable head passage and access to the SD. Special test HDMI, USB-C and energy. The face of the ruler has Ø3.4 mm of passage to the screws.
+4.  Dry mount with disconnected battery. Check that the plate and auxiliary board are based on the supports, whether it is possible to remove them, whether the tapes reach the connectors and whether the battery rests without pressure. Preserve the original insulators and grounding points. Test the supports from the actual bottom of the board.
+5. Test open the locks of SO-DIMM, tilt the modules, access the SSD screw vertically and remove the SSD. The cover window measures nominally 132 × 88 mm. Adjust screw head and window edges if the modules touch the platter.
+6.  Fix the speakers and antennas next to your guides with the fixture compatible with the original parts. The guides locate the parts, and the fastening measures depend on the disassembled assembly. Leave relief on the wires and check that the movement of the lid does not pull the cables. The model reserves the rear region for this.
+7. Check the space between the blower and the lid and between the radiator and the output. Use the seal or the original duct if reused. The new seal depends on the measured span. Test the button with disconnected screen and keyboard, help identify the state by the original LEDs and evaluate recovery after power loss. Compare temperatures under load with and without cover. [ Vision N15EPE Manual R15](https://static.meupositivo.com.br/manuais/MATRIZ_manualusuario_NTB_Positivo_N15EPE_AMD-VisionR15_v4.pdf#page=4)
 
-## Impressão e manutenção
+## Printing and maintenance
 
-A primeira versão é pensada para PETG e mesa aquecida. Fatie cada peça separadamente e confira a orientação da tampa e a necessidade de suporte sob rebaixos. A montagem da tampa tem trilhos localizadores, e a portinhola abre para cima depois de soltar dois parafusos. Desligue e desconecte a bateria antes de remover RAM ou SSD.
+The first version is designed for PETG and heated table. Fatiate each piece separately and check the orientation of the lid and the need for support under the bottom. The cap assembly has locator tracks, and the door opens up after releasing two screws. Turn off and disconnect the battery before removing RAM or SSD.
 
-## Pés e folga vertical
+## Feet and vertical clearance
 
-Quatro rebaixos de Ø16 × 0,8 mm recebem pés de 14–15 mm de diâmetro. Com pés de 4–5 mm de espessura, cerca de 3,2–4,2 mm ficam abaixo da base sem carga. Os centros ficam em X ±149 e Y ±92 mm. Limpe a área antes de colar e teste o adesivo no PETG usado.
+Four basses of Ø16 × 0.8 mm receive feet of 14–15 mm diameter. With feet of 4–5 mm thick, about 3.2–4.2 mm are below the base without load. Centers are at X ±149 e Y ±92 mm. Clean the area before pasting and test the adhesive in PETG  used.
 
-A v4 aumenta a altura da base de 22 para 28 mm e a altura externa montada de 25 para 31 mm. As duas laterais crescem acima dos recortes das portas. Os apoios internos e os centros dos conectores mantêm o Z da v3. A nova folga separa a tampa dos componentes e não altera a posição do radiador. Para comparar a refrigeração, registre a temperatura ambiente e a temperatura sob a mesma carga. Observe também se a nova distância entre o blower e a grelha permite que o ar quente volte para a admissão.
+The v4 increases the base height of 22 for 28 mm and the external mounted height of 25 for 31 mm. The two sides grow above the cuttings of the doors. The inner supports and connector centers maintain the Z of v3. The new clearance separates the cap from the components and does not change the position of the radiator. To compare the cooling, record the ambient temperature and temperature under the same load. Also note if the new distance between the blower and the grid allows the hot air to return to the intake.

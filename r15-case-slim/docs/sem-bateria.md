@@ -1,47 +1,41 @@
-# Botão de energia, alimentação sem bateria e riscos
+# Power button and battery-free operation
 
-## O que mudou ao tirar a bateria
+## Layout changes
 
-- A bateria, os quatro apoios dela e as guias frontais saíram do modelo. O volume antes ocupado pela bateria (Y −90 a −14 mm) deixou de existir na planta. A frente do corpo recua para Y = −34 mm, com 29 mm de folga até a borda da placa (Y ≈ −2).
-- A placa auxiliar (áudio, SD, USB) fica numa **aba** do canto direito, X ≥ +128 mm, que vai até Y = −88 mm. Ela mantém os recortes da lateral de energia.
-- O conector da bateria continua na placa-mãe, sem cabo. Deixe-o desconectado e não deixe fio solto tocando a placa.
-- Os pés (Ø16 × 0,8 mm) foram para (−149, −14), (−149, +92), (+149, +92) e (+149, −70).
-- A lateral esquerda ficou com 125 mm (antes 209) e a direita com 194 mm. Os parafusos frontais das laterais mudaram para Y = −8 (esquerda) e Y = −18 (direita), entre os recortes de portas. Os postes da tampa são (−160, −21), (−160, +103), (+160, +103) e (+139, −62).
+- The battery, its four supports, and the front guides were removed. The battery occupied Y = −90 to −14 mm. The main body now starts at Y = −34 mm, with 29 mm of clearance to the board edge near Y = −2 mm.
+- The auxiliary audio, SD, and USB board remains in a right-hand lobe at X ≥ +128 mm, which extends to Y = −88 mm and retains the cutouts on the power-input side.
+- Leave the motherboard battery connector disconnected. Keep loose wiring away from the board.
+- The Ø16 × 0.8 mm foot recesses are centered at (−149, −14), (−149, +92), (+149, +92), and (+149, −70).
+- The left panel measures 125 mm (previously 209 mm), and the right measures 194 mm. The front panel screws are at Y = −8 on the left and Y = −18 on the right. The lid standoffs are at (−160, −21), (−160, +103), (+160, +103), and (+139, −62).
 
 > [!WARNING]
-> Sem bateria, **qualquer queda de energia desliga a máquina na hora**, sem desligamento limpo. Use um no-break ou filtro com estabilização. Não confirmei que este notebook liga e opera normalmente sem bateria (alguns modelos limitam a CPU ou recusam o boot). **Teste isso com a placa aberta, antes de imprimir.**
+> Without the battery, a power cut shuts the machine down immediately. A UPS can maintain power during an outage. Confirm that this unit boots and runs on the charger alone before printing.
 
-## Botão de energia dobrado para a tampa
+## Lid-mounted power button
 
-**O que foi interpretado.** Você disse que dá para dobrar o flat e levar o botão "para cima", perto da direita do slot M.2 e da RAM. Pelas fotos, o M.2 e a RAM ocupam X ≈ −105 a −10 mm. À direita deles, na vista da primeira foto, fica a faixa do lado das dobradiças (Y ≈ +90 a +110). Coloquei o botão **na face superior da tampa, em X = −36, Y = +98**. A posição está em [cotas.json](../cad/cotas.json) (`tampa.botao`) e muda com uma edição. Se você quis outro ponto (por exemplo na lateral traseira), avise.
+The button is centered at X = −36 mm, Y = +98 mm on the top of the lid. The photo places M.2 and RAM roughly between X = −105 and −10, and the hinge-side band near Y = +90 to +110. Adjust `lid.power_button` in [cotas.json](../cad/cotas.json).
 
-**O que foi modelado na tampa** (face inferior, voltada para a placa):
-
-| Elemento | Medida | Observação |
+| Feature | Size | Notes |
 |---|---|---|
-| Furo passante | Ø7,0 mm | Para o botão do módulo ou uma capa impressa. Ajuste ao botão real |
-| Moldura que segura o módulo | 26 × 18 mm, 5 mm de altura, paredes de 2 mm | Cavidade interna de 22 × 14 mm, com rebaixo de 0,6 mm na tampa |
-| Saída do flat | 12 mm de largura, na parede voltada para a placa (−Y) | Evita dobrar o flat 90° contra a quina |
+| Actuator hole | Ø7.0 mm | Check against the module or printed cap. |
+| Module frame | 26 × 18 mm, 5 mm high, 2 mm walls | Internal cavity of 22 × 14 mm with a 0.6 mm recess in the lid. |
+| Ribbon exit | 12 mm wide on the side facing the board (−Y) | Leaves space so the ribbon can turn without creasing against the edge. |
 
-As medidas do módulo são **suposições**. Nenhuma foto mostra o botão original nem o flat dele. Imprima primeiro [`amostra-botao.stl`](../modelos/amostra-botao.stl) (44 × 34 × 8 mm), encaixe o módulo real e ajuste `furo`, `moldura` e `cavidade` em [cotas.json](../cad/cotas.json).
+The button and its ribbon were unavailable in the photos. Print [the 44 × 34 × 8 mm switch sample](../modelos/amostra-botao.stl), fit the actual module, and adjust `hole_diameter`, `frame`, or `cavity` in [cotas.json](../cad/cotas.json).
 
-**Alcance do flat: é o ponto mais incerto.** Pelo conector rotulado FP-CONN na foto `oxidezap-3063102E`, o flat parte de perto de X ≈ +58, Y ≈ +4. O trajeto reto até a moldura, passando acima da RAM e do dissipador, tem **cerca de 141 mm**, e a dobra de 90° para subir consome mais. Meça o flat solto. Se tiver menos de ~160 mm:
+The legacy model assumes the ribbon starts near X = +58, Y = +4, at the FP-CONN label in photo `oxidezap-3063102E`. The straight path over the RAM and heatsink is about 141 mm. The upward turn needs additional slack. If the loose ribbon measures under about 160 mm, moving the mount toward X = +58 (for example X = +40, Y = +98) brings the path closer to 100 mm. An extension would need to match the pitch and pin count. Avoid tension or a sharp fold.
 
-1. Mude `tampa.botao.x`/`y` para mais perto de X = +58 (por exemplo X = +40, Y = +98, ainda fora da janela e da grelha). O trajeto cai para perto de 100 mm.
-2. Ou use uma extensão de FFC com o mesmo passo e número de vias.
-3. Não estique o flat. Ele rasga na dobra.
+The orange ribbon in the exploded view shows the proposed route. Check clearance from the heat pipe and other hot parts before assembly.
 
-A linha laranja na vista explodida mostra o trajeto assumido. Confira que ele não encosta no cobre do dissipador (heatpipe) e nas peças quentes. Uma fita de Kapton entre o flat e o heatpipe é prudente.
+## Charger and recovery after power loss
 
-## Alimentação direta no carregador
+See the [power and thermal guide](../../r15-case/docs/energia-e-termica.md) for power-adapter selection and thermal tests.
 
-O guia [energia-e-termica.md](../../r15-case/docs/energia-e-termica.md) da variante com bateria continua válido para escolher a fonte, investigar o corte por aquecimento e fazer o teste térmico. Mudanças desta variante:
+- With the battery removed, the adapter supplies all operating power. Use the confirmed original replacement part or a compatible 19 V adapter with verified connector and polarity.
+- This Slim v2 design does not include a cable anchor. Secure the adapter lead to the table or shelf to relieve the load on the soldered jack.
+- Check whether the BIOS offers a restore-after-power-loss setting. Automatic restart depends on the firmware.
+- The round yellow part beside the blower appears to be the RTC/CMOS battery. It is absent from the model. Confirm the part and keep it connected, with approximately Ø20 × 3 mm of clearance near X = +113, Y = +75.
 
-- Sem a bateria, a fonte original que aquecia e desligava passa a ser o único caminho de energia. **Resolva a fonte antes de imprimir.** Use a original de reposição Positivo com P/N confirmado, ou outra fonte de 19 V com plugue e polaridade comprovadamente iguais. Não encaixe plugue por aparência.
-- Nenhum alívio de tração para o cabo DC está modelado. Prenda o cabo da fonte na mesa ou na prateleira para o peso dele não puxar o jack soldado da placa.
-- Na BIOS, procure uma opção de "restaurar após falta de energia" (AC power loss). Não sei se a BIOS da Positivo tem isso. Sem ela, o servidor não volta sozinho depois de uma queda.
-- A peça redonda amarela ao lado do cooler nas fotos parece ser a **bateria do relógio (RTC/CMOS)**. Ela não está no modelo. Confirme e mantenha-a conectada, com folga de ~Ø20 × 3 mm na posição (≈ X +113, Y +75, estimada).
+## Ventilation
 
-## Ventilação
-
-A admissão é pela tampa inferior original e a exaustão é pela lateral de energia, X positivo (18 fendas). Na case, a grelha circular sobre o blower e as 18 fendas laterais continuam como na variante com bateria. A altura extra de 6 mm também. A diferença é que há espaço livre à frente do corpo, que ajuda a recirculação, mas **não foi medido nenhum ganho térmico**. Rode o teste térmico do guia acima, com termopar na parede perto do cooler, antes de concluir.
+The original chassis takes in air through its underside and exhausts through the power side at positive X. Slim v2 keeps the circular grille above the blower, 18 side exhaust slots, and a 6 mm height offset. The open space in front changes airflow, and the thermal effect remains unmeasured. Run the linked thermal test with a thermocouple on the wall near the blower.

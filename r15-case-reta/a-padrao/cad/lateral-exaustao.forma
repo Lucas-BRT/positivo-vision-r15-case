@@ -1,5 +1,5 @@
 units("mm")
-lateral = box(3,80,24) | bevel(vertical,1.3,3) | move(158.75,50.0,16.0)
+lateral = box(3,80,16) | bevel(vertical,1.3,3) | move(158.75,50.0,12.0)
   | cut(box(11,3.05,12) | bevel(vertical,1.1,4) | rot(0,90,0) | move(156,25.0,12))
   | cut(box(11,3.05,12) | bevel(vertical,1.1,4) | rot(0,90,0) | move(156,29.35,12))
   | cut(box(11,3.05,12) | bevel(vertical,1.1,4) | rot(0,90,0) | move(156,33.7,12))

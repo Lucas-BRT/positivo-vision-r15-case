@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Uso: FORMA=/caminho/forma ./gerar-modelos.sh [variante ...]   (sem argumentos gera todas)
+#  Usage: FORM=/path/form./generate-models.sh [variant...] (no arguments generate all)
 set -euo pipefail
 cd "$(dirname "$0")"
 forma="${FORMA:-"$HOME/Downloads/sculta-v0.4.6/forma"}"
 variants=("$@")
 [[ ${#variants[@]} -gt 0 ]] || variants=(a-padrao b-baixa c-ventilada)
-quick="${RAPIDO:-0}"   # RAPIDO=1 pula os GIFs
+quick="${QUICK:-${RAPIDO:-0}}"   # Set QUICK=1 to skip GIFs
 
 for v in "${variants[@]}"; do
     python3 cad/gerar.py "$v"

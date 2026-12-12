@@ -1,4 +1,4 @@
-"""Gera fontes Forma em mm. Ajustar os centros medidos antes de fabricar."""
+"""Generate Forma sources in millimeters. Check the measured centers before manufacturing."""
 from math import sqrt
 from pathlib import Path
 root=Path(__file__).parent
@@ -12,7 +12,7 @@ def op(kind,expr):
  return f'\n  | {kind}({expr})'
 def cut(expr):return op('cut',expr)
 def add(expr):return op('add',expr)
-header='units("mm")\n# Vision R15 • medidas estimadas, sem validação física\n'
+header='units("mm")\n# Vision R15 • estimated dimensions pending physical validation\n'
 base='''_ext = box(352,228,22) | bevel(vertical,9,8) | bevel(bottom_rim,1.5,3) | move(0,0,11)
 _int = box(347,223,25) | bevel(vertical,6.5,8) | move(0,0,15)
 base = _ext | cut(_int)'''
@@ -21,38 +21,38 @@ for x in [-164,164]:
  for y in [-103,103]:
   base+=add(cyl(x,y,12,5.2,20))+cut(cyl(x,y,16,1.25,15))
   lid+=cut(cyl(x,y,1,1.7,8))+cut(cyl(x,y,3,3.25,2.4))
-# Kensington, HDMI com chanfros, USB 3.2, USB-C. Z cresce para a tampa.
+# Kensington lock, chamfered HDMI, USB 3.2, and USB-C. Positive Z points toward the lid.
 base+=cut(slot(-175,94,11,8.4,4.6,1.1))
 base+=cut('extrude2d([(-3.8,-6.4),(-1.6,-8.6),(3.8,-8.6),(3.8,8.6),(-1.6,8.6),(-3.8,6.4)],-6,6) | rot(0,90,0) | move(-175,72,11.5)')
 for y in [50,28]:base+=cut(slot(-175,y,11.5,15.8,7.8,.85))
 base+=cut(slot(-175,10.5,11.5,11,5.2,2.34))
-# áudio, SD, USB 2, grade e entrada DC
+# audio, SD, USB 2, grid and DC input
 base+=cut(cyl(175,-78,11.5,3.8,12,'x'))
 base+=cut(slot(175,-56,11.5,27,4.3,.7))
 base+=cut(slot(175,-32,11.5,15.8,7.8,.85))
 for i in range(18):base+=cut(slot(175,27+(i-8.5)*4.35,12,3.05,11,1.1))
 base+=cut(cyl(175,92,11.5,4.7,12,'x'))
-# Guias para antenas adesivas na parede traseira
+# Guides for adhesive antennas on the rear wall
 for x in [-100,100]:
  for dx in [-32,32]:
   base+=add(box(x+dx,109,6,2,6,8,.65))
 base+='\n  | color(0.18,0.24,0.31)\n'
-# Grade circular com travessa para encurtar os vãos
+# Circular grille with a crossbar to shorten the spans
 for i in range(-8,9):
  half=round(sqrt(36**2-(i*4.1)**2),2)
  for s in [-1,1]:
   lid+=cut(box(round(106+i*4.1,2),35+s*(half+1.2)/2,1,2.75,half-1.2,8,1.2375))
-# Respiro sobre as memórias
+# Air intake above the memory modules
 for i in range(12):lid+=cut(box(-79+i*4.1,49,1,2.65,28,8,1.1925))
-# Saídas de som no alinhamento da barra traseira
+# Speaker openings aligned with the rear bar
 for x in (-83,83):
  for i in range(3):lid+=cut(box(x,96+i*3.4,1,54,1.7,8,.72))
-# Furo para botão de painel opcional, diâmetro nominal 12 mm
+# Optional panel button hole, nominal diameter 12 mm
 lid+=cut(cyl(-137,98,1,6.15,10))
 lid+='\n  | color(0.46,0.56,0.61)\n'
 for suffix,parts in [('base',base),('tampa',lid),('',base+lid+'  | move(0,0,22)\n')]:
  (root/('r15-v2'+('-'+suffix if suffix else '')+'.forma')).write_text(header+parts)
-# Estudo de ocupação, fora dos STL
+# Occupancy study outside the STL
 inside=base
 def ref(name,shape,rgb):
  global inside
